@@ -12,12 +12,12 @@ Last updated: 2026-12-10
 
 | Phase | Scope | Spec | Status |
 |---|---|---|---|
-| 0 | Environment and tooling | `specs/00-environment.md` | In progress (stack starting) |
-| 1 | Database: schema, `match_incidents`, RLS, seed, retrieval eval | `specs/01-database.md` | In progress (code written, not yet run) |
-| 2 | Edge Function `investigate`: loop, tools, validation | `specs/02-agent.md` | In progress (code written, type-checked, not yet run) |
-| 3 | Screen with Realtime (functional, no visual polish) | `specs/03-screen.md` | In progress (written, untested) |
-| 4 | Edge Function `close` and precedent feedback loop | covered by `specs/02-agent.md` | In progress (code written, not yet run) |
-| 5 | Agent eval end to end, demo rehearsal | `specs/05-evals.md` | In progress (runner + 15 cases written, not run) |
+| 0 | Environment and tooling | `specs/00-environment.md` | Done |
+| 1 | Database: schema, `match_incidents`, RLS, seed, retrieval eval | `specs/01-database.md` | Done (retrieval 10/10) |
+| 2 | Edge Function `investigate`: loop, tools, validation | `specs/02-agent.md` | Done (agent eval 15/15) |
+| 3 | Screen with Realtime (functional, no visual polish) | `specs/03-screen.md` | In progress (served at :8080, demo script not yet rehearsed) |
+| 4 | Edge Function `close` and precedent feedback loop | covered by `specs/02-agent.md` | Done (incident 14 closed and returned as precedent) |
+| 5 | Agent eval end to end, demo rehearsal | `specs/05-evals.md` | Eval done; demo rehearsal pending |
 
 Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
@@ -25,9 +25,9 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
 ## Next up
 
-1. User reinstalls the Supabase CLI and fills `supabase/functions/.env` (Phase 0). Everything else is written.
-2. Run Phase 1 (`db reset`, backfill, retrieval eval) then the Phase 2 smoke test; fix whatever breaks at first execution.
-3. Run `evals/agent.ts`, record the baseline, rehearse the demo script.
+1. Rehearse the demo script in the browser (README → Demo script); run `npm run demo:reset` first for a clean DB.
+2. Record a fallback video of a full run.
+3. Optional: sweeper for incidents stuck in `investigating` after a server restart; visual polish.
 
 ---
 
@@ -38,6 +38,7 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 - [x] 2026-12-10 — `specs/00-environment.md` written; `.env.example` added; Docker daemon confirmed running (29.5.2).
 - [x] 2026-12-10 — Remote `origin` set to github.com/alexphdz/owlie and pushed.
 - [x] 2026-12-10 — Migration + seed validated against a throwaway pgvector Postgres container (10 resolved rows, match_incidents works, anon insert denied).
+- [x] 2026-12-11 — Everything executed: stack up, retrieval eval 10/10, smoke test OK, agent eval 15/15 with 0 false reports. README with demo steps. Known issue: a functions-server restart mid-run leaves incidents stuck in `investigating` (ids 12, 13).
 - [x] 2026-12-10 — Phases 3 and 5 code written: `index.html`, `specs/03-screen.md`, `specs/05-evals.md`, `evals/cases.jsonl` (15), `evals/agent.ts`. Not run.
 - [x] 2026-12-10 — Phase 2 code written and type-checked with tsc against SDK 1.20.0 / Zod 4.6.7: `specs/02-agent.md`, `_shared/tools.ts`, `investigate/` (loop, invariants, hard stops), `close/`. Strict schemas verified free of unsupported keywords.
 - [x] 2026-12-10 — Phase 1 code written: `specs/01-database.md`, migration, seed (10 incidents), `_shared/embed.ts`, `_shared/db.ts`, `embed` function, `evals/retrieval.ts` + cases. Not executed yet (CLI blocked).
@@ -52,7 +53,7 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 - [x] Decide: local stack with Docker (see spec 00). Cloud optional in Phase 5.
 - [x] `ANTHROPIC_API_KEY` set in `supabase/functions/.env` by the user.
 - [x] `supabase init` done (CLI 3.x → `config.jsonc`, per_worker + Deno 2 by default).
-- [ ] `supabase start` (running, first image pull).
+- [x] `supabase start` running; keys in `.env.local`.
 
 ### Phase 1 — Database
 
@@ -62,8 +63,8 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 - [x] Realtime publication includes `steps` and `incidents`.
 - [x] `seed.sql` with 10 resolved incidents (ids 1–10). Embeddings filled by `embed` function `{"backfill":true}`.
 - [x] `evals/retrieval.ts` + `retrieval-cases.json` written. Pass bar 9/10.
-- [ ] Run `supabase db reset`, backfill, and the retrieval eval. Record result below.
-- [ ] Decision recorded: keep `gte-small` or switch to full-text search plan B.
+- [x] `db reset`, backfill (10), retrieval eval 10/10 top-1.
+- [x] Decision: keep `gte-small`. Similarity floor calibrated to 0.91 (true precedents 0.92–0.99, unrelated 0.84–0.89).
 
 ### Phase 2 — Agent (`investigate`)
 
@@ -76,7 +77,7 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 - [x] Each tool call inserts a `steps` row with `kind`, `content`, `payload`.
 - [x] `usage` stored per incident (tokens, iterations, duration, model).
 - [x] Function receives `{alert}`, sanitizes it, inserts with service role, returns 202 `{incident_id}`, continues via `EdgeRuntime.waitUntil`.
-- [ ] Smoke test from CLI with `evals/alerts/slow-query.json` and `evals/alerts/unrelated.json` (see spec 02).
+- [x] Smoke test: slow-query → reported, precedent #1, 85%, 7 s; unrelated → escalated, 6 s.
 
 ### Phase 3 — Screen
 
@@ -90,13 +91,13 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 ### Phase 4 — Close
 
 - [x] Edge Function `close`: Zod-validated input, 409 while investigating, sets `real_cause`, `fix`, `resolved`, embedding.
-- [ ] Verify the closed incident is returned by `match_incidents` for a similar alert.
+- [x] Closed incident #14 returned by the initial search with similarity 1.00.
 
 ### Phase 5 — Evals and demo
 
 - [x] `evals/cases.jsonl`: 15 labeled cases, 10 positive + 5 negative.
 - [x] `evals/agent.ts`: grades decision, false-report rate, precedent hit, severity, cause keywords, final state, steps, tokens, latency, cost; saves JSON results.
-- [ ] Baseline numbers recorded here.
+- [x] Baseline recorded below (2026-12-11).
 - [ ] Demo script rehearsed; full run recorded as fallback.
 
 ---
@@ -133,5 +134,5 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
 | Date | Eval | Result | Notes |
 |---|---|---|---|
-| — | retrieval | — | not run yet |
-| — | agent | — | not run yet |
+| 2026-12-11 | retrieval | 10/10 hit@3, all rank 1 | true precedent 0.92–0.99; best unrelated 0.84–0.89 → floor 0.91 |
+| 2026-12-11 | agent | decision 15/15, false reports 0/5, precedent 10/10, severity 9/10, cause keywords 10/10, final state 15/15 | avg 4.1 steps, 7.5 s, $0.327 total (sonnet-5-5, effort medium). `evals/results/agent-2026-12-11T02-06-24-402Z.json` |
