@@ -29,6 +29,10 @@ Open http://127.0.0.1:8080. The page reads `config.js` (local values are committ
 3. Close incident 1 with a real cause and fix. It becomes a precedent.
 4. Investigate the slow-query alert again: the closed incident now shows up in the initial search.
 
+## Live demo
+
+https://raw.githack.com/alexphdz/owlie/main/index.html (page served from this repo; backend on Supabase cloud). Test guide: [`TESTING.md`](TESTING.md).
+
 ## Deploy
 
 See [`specs/06-deploy.md`](specs/06-deploy.md): Supabase cloud for DB + functions, GitHub Pages for the page.

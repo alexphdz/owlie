@@ -1,7 +1,8 @@
 # Owlie — Testing guide
 
-Live demo: **https://alexphdz.github.io/owlie/** (backend: Supabase project `owlie`, us-east-1).
-Fallback if the page does not load: `python3 -m http.server 8090` in the repo root and open http://localhost:8090 (same cloud backend).
+Live demo: **https://raw.githack.com/alexphdz/owlie/main/index.html** (backend: Supabase project `owlie`, us-east-1).
+Alternate URL: https://alexphdz.github.io/owlie/ (GitHub Pages; blocked on some networks).
+Fallback: `python3 -m http.server 8090` in the repo root and open http://localhost:8090 (same cloud backend).
 
 ## What you are looking at
 
