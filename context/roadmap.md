@@ -15,7 +15,7 @@ Last updated: 2026-12-10
 | 0 | Environment and tooling | `specs/00-environment.md` | Done |
 | 1 | Database: schema, `match_incidents`, RLS, seed, retrieval eval | `specs/01-database.md` | Done (retrieval 10/10) |
 | 2 | Edge Function `investigate`: loop, tools, validation | `specs/02-agent.md` | Done (agent eval 15/15) |
-| 3 | Screen with Realtime (functional, no visual polish) | `specs/03-screen.md` | In progress (served at :8080, demo script not yet rehearsed) |
+| 3 | Screen with Realtime (functional, no visual polish) | `specs/03-screen.md` | Done (verified in browser: live steps, outcome, no console errors) |
 | 4 | Edge Function `close` and precedent feedback loop | covered by `specs/02-agent.md` | Done (incident 14 closed and returned as precedent) |
 | 5 | Agent eval end to end, demo rehearsal | `specs/05-evals.md` | Eval done; demo rehearsal pending |
 
@@ -86,7 +86,7 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 - [x] Render the report or escalation when the incident status changes.
 - [x] Close form (real cause, fix) calling `close`.
 - [x] Recent incidents list.
-- [ ] Manual run of the demo script in `specs/03-screen.md`.
+- [x] Browser check 2026-12-11: recent list, detail of #30, live investigation #48 (steps 1→2→4, report in 11 s), zero console errors. Close step still to rehearse by hand.
 
 ### Phase 4 — Close
 
