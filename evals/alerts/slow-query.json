@@ -1,0 +1,1 @@
+{"alert": "[03:12:44] ERROR checkout-api: timeout after 30000ms calling payments-service\n[03:12:45] ERROR checkout-api: connection pool exhausted (50/50)\n[03:12:51] WARN  payments-service: slow query 28400ms SELECT * FROM orders WHERE...\n[03:13:02] ERROR checkout-api: 502 rate 34% (threshold 5%)"}

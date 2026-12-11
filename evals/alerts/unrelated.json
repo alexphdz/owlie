@@ -1,0 +1,1 @@
+{"alert": "[19:44:02] WARN  image-resizer: libvips returned corrupt output for 3% of uploads\n[19:44:05] ERROR image-resizer: thumbnails rendering as solid green squares\n[19:44:30] WARN  support: 14 customer tickets about broken product images in the last 10 minutes"}
