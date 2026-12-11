@@ -18,6 +18,8 @@ Last updated: 2026-12-10
 | 3 | Screen with Realtime (functional, no visual polish) | `specs/03-screen.md` | Done (verified in browser: live steps, outcome, no console errors) |
 | 4 | Edge Function `close` and precedent feedback loop | covered by `specs/02-agent.md` | Done (incident 14 closed and returned as precedent) |
 | 5 | Agent eval end to end, demo rehearsal | `specs/05-evals.md` | Eval done; demo rehearsal pending |
+| 6 | Deploy: Supabase cloud + GitHub Pages | `specs/06-deploy.md` | Blocked on user: login, project ref, DB password |
+| 6 | Visual design (UI spec for the designer) | `specs/06-ui.md` | Spec written 2026-12-11; design pending |
 
 Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
@@ -27,7 +29,7 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
 1. Rehearse the demo script in the browser (README → Demo script); run `npm run demo:reset` first for a clean DB.
 2. Record a fallback video of a full run.
-3. Optional: sweeper for incidents stuck in `investigating` after a server restart; visual polish.
+3. Hand `specs/06-ui.md` to the designer; implement the design in `index.html`. Optional: sweeper for incidents stuck in `investigating`.
 
 ---
 
@@ -106,6 +108,7 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
 | Blocker | Needed from | Since |
 |---|---|---|
+| Deploy | User: `supabase login`, Supabase project ref + DB password, GitHub Pages enabled | 2026-12-11 |
 
 ---
 

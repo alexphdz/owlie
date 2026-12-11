@@ -9,7 +9,6 @@
   body { font: 14px/1.4 system-ui, sans-serif; margin: 0; background: #fafafa; color: #111; }
   header { padding: 10px 16px; border-bottom: 1px solid #ddd; background: #fff; display: flex; gap: 12px; align-items: center; }
   header h1 { font-size: 16px; margin: 0; }
-  header input { font: inherit; padding: 4px 6px; width: 260px; }
   main { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 12px; padding: 12px 16px; }
   section { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px; min-height: 70vh; }
   h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #555; margin: 0 0 8px; }
@@ -37,11 +36,9 @@
 <body>
 <header>
   <h1>Owlie</h1>
-  <span class="muted">on-call diagnosis agent</span>
+  <span class="muted">on-call diagnosis agent · first diagnosis in under a minute, escalates honestly</span>
   <span style="flex:1"></span>
-  <label class="muted">Supabase URL <input id="cfg-url" placeholder="http://127.0.0.1:54321"></label>
-  <label class="muted">anon key <input id="cfg-key" placeholder="anon key"></label>
-  <button id="cfg-save">Connect</button>
+  <span id="conn" class="muted"></span>
 </header>
 
 <main>
@@ -70,23 +67,16 @@
   </section>
 </main>
 
+<script src="config.js"></script>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-// ---------- config ----------
-const cfg = { url: "", key: "" };
-try { Object.assign(cfg, JSON.parse(localStorage.getItem("owlie.cfg") || "{}")); } catch {}
+// ---------- config (config.js sets window.OWLIE_CONFIG = { url, anonKey }) ----------
+const cfg = window.OWLIE_CONFIG || {};
 const $ = (id) => document.getElementById(id);
-$("cfg-url").value = cfg.url || "http://127.0.0.1:54321";
-$("cfg-key").value = cfg.key || "";
-$("cfg-save").onclick = () => {
-  cfg.url = $("cfg-url").value.trim(); cfg.key = $("cfg-key").value.trim();
-  try { localStorage.setItem("owlie.cfg", JSON.stringify(cfg)); } catch {}
-  location.reload();
-};
-if (!cfg.key) { $("alert-msg").textContent = "Enter the Supabase URL and anon key, then Connect."; }
-
-const sb = cfg.key ? createClient(cfg.url, cfg.key) : null;
+if (!cfg.url || !cfg.anonKey) { $("alert-msg").textContent = "config.js is missing url or anonKey."; $("alert-msg").className = "error"; }
+$("conn").textContent = cfg.url ? new URL(cfg.url).host : "";
+const sb = cfg.anonKey ? createClient(cfg.url, cfg.anonKey) : null;
 let current = null;         // selected incident id
 let channel = null;         // realtime channel for the selected incident
 

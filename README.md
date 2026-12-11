@@ -20,7 +20,7 @@ set -a; . ./.env.local; set +a; npm run demo:reset   # 2. clean DB + seed + embe
 npm run demo:ui                               # 3. http://127.0.0.1:8080
 ```
 
-Open http://127.0.0.1:8080, enter the Supabase URL (`http://127.0.0.1:54321`) and the anon key, click Connect.
+Open http://127.0.0.1:8080. The page reads `config.js` (local values are committed; deploy overwrites them).
 
 ## Demo script (2 minutes)
 
@@ -28,6 +28,10 @@ Open http://127.0.0.1:8080, enter the Supabase URL (`http://127.0.0.1:54321`) an
 2. Paste the alert from `evals/alerts/unrelated.json` → Investigate. Owlie escalates with what it ruled out instead of inventing a cause.
 3. Close incident 1 with a real cause and fix. It becomes a precedent.
 4. Investigate the slow-query alert again: the closed incident now shows up in the initial search.
+
+## Deploy
+
+See [`specs/06-deploy.md`](specs/06-deploy.md): Supabase cloud for DB + functions, GitHub Pages for the page.
 
 ## Evals
 
