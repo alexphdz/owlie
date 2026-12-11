@@ -1,0 +1,12 @@
+[
+  {"expected_id": 1,  "alert": "[03:12:44] ERROR checkout-api: timeout after 30000ms calling payments-service\n[03:12:45] ERROR checkout-api: connection pool exhausted (50/50)\n[03:12:51] WARN  payments-service: slow query 28400ms SELECT * FROM orders WHERE...\n[03:13:02] ERROR checkout-api: 502 rate 34% (threshold 5%)"},
+  {"expected_id": 2,  "alert": "[05:10:01] ERROR payments-service: provider stripe responded 503 (x20)\n[05:10:02] ERROR payments-service: circuit breaker opened for stripe\n[05:10:30] WARN  checkout-api: payment confirmations failing 37%"},
+  {"expected_id": 3,  "alert": "[02:55:40] CRIT  db-primary: filesystem /var/lib/postgresql at 99%\n[02:55:42] ERROR api: write failed: No space left on device\n[02:56:00] ERROR api: 500 rate 58%"},
+  {"expected_id": 4,  "alert": "[22:10:05] WARN  worker-1: memory 96% of 4GB\n[22:10:18] ERROR worker-1: container OOMKilled, exit 137\n[22:10:20] WARN  queue: 980 jobs pending, backlog rising"},
+  {"expected_id": 5,  "alert": "[00:00:05] ERROR nginx: SSL handshake failed, certificate verify failed\n[00:00:06] ERROR mobile-api: all clients reporting TLS errors\n[00:00:20] WARN  uptime-monitor: certificate for api.example.com has expired"},
+  {"expected_id": 6,  "alert": "[13:05:12] WARN  redis: maxmemory reached, evicting 15k keys/min\n[13:05:20] WARN  api: cache hit ratio fell to 9%\n[13:05:45] ERROR api: p99 latency 5,100ms"},
+  {"expected_id": 7,  "alert": "[08:30:10] ERROR notifications: ENOTFOUND smtp.sendgrid.net\n[08:30:10] ERROR notifications: ENOTFOUND api.twilio.com\n[08:30:15] WARN  notifications: zero deliveries in the last 5 minutes"},
+  {"expected_id": 8,  "alert": "[17:20:01] INFO  deploy: release 6.1.0 live on api\n[17:20:15] ERROR api: column \"accounts.billing_region\" does not exist\n[17:20:16] ERROR api: /account endpoints returning 500 (100%)"},
+  {"expected_id": 9,  "alert": "[12:01:03] ERROR geocoding: 429 Too Many Requests from maps.googleapis.com (x410)\n[12:01:05] WARN  geocoding: 2,400 req/min to provider, retries spiking\n[12:01:20] ERROR orders: address validation failing 81%"},
+  {"expected_id": 10, "alert": "[03:00:01] INFO  cron: nightly-aggregation started\n[03:00:01] INFO  cron: nightly-aggregation started\n[03:03:10] ERROR db: deadlock detected between two aggregation transactions\n[03:03:11] ERROR reports: nightly-aggregation failed"}
+]
