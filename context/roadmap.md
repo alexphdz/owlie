@@ -12,7 +12,7 @@ Last updated: 2026-12-10
 
 | Phase | Scope | Spec | Status |
 |---|---|---|---|
-| 0 | Environment and tooling | `specs/00-environment.md` | In progress (blocked on CLI reinstall) |
+| 0 | Environment and tooling | `specs/00-environment.md` | In progress (stack starting) |
 | 1 | Database: schema, `match_incidents`, RLS, seed, retrieval eval | `specs/01-database.md` | In progress (code written, not yet run) |
 | 2 | Edge Function `investigate`: loop, tools, validation | `specs/02-agent.md` | In progress (code written, type-checked, not yet run) |
 | 3 | Screen with Realtime (functional, no visual polish) | `specs/03-screen.md` | In progress (written, untested) |
@@ -48,10 +48,11 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
 ### Phase 0 — Environment and tooling
 
-- [ ] Reinstall Supabase CLI (`brew reinstall supabase`; installed 2.107.0 is killed on launch, stable is 3.4.0). Must be run by the user: the agent's permission mode blocks both `brew` and `npx supabase`.
+- [x] Supabase CLI: Homebrew refused (outdated Xcode CLT). Pinned `supabase@3.6.0` as devDependency; run as `./node_modules/.bin/supabase`.
 - [x] Decide: local stack with Docker (see spec 00). Cloud optional in Phase 5.
-- [ ] `ANTHROPIC_API_KEY` available for the function secret.
-- [ ] `supabase init` and, if local, `supabase start`.
+- [x] `ANTHROPIC_API_KEY` set in `supabase/functions/.env` by the user.
+- [x] `supabase init` done (CLI 3.x → `config.jsonc`, per_worker + Deno 2 by default).
+- [ ] `supabase start` (running, first image pull).
 
 ### Phase 1 — Database
 
@@ -104,8 +105,6 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
 | Blocker | Needed from | Since |
 |---|---|---|
-| Supabase CLI binary killed on launch (exit 137) | User runs `brew reinstall supabase` (agent cannot: `brew` and `npx supabase` denied by permission mode) | 2026-12-10 |
-| `ANTHROPIC_API_KEY` | User | 2026-12-10 |
 
 ---
 

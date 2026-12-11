@@ -1,0 +1,25 @@
+{
+  "name": "owlie",
+  "version": "0.1.0",
+  "description": "On-call diagnosis agent on Supabase and Claude",
+  "scripts": {
+    "supabase": "supabase",
+    "db:reset": "supabase db reset",
+    "functions:serve": "supabase functions serve --env-file supabase/functions/.env",
+    "eval:retrieval": "node --env-file=.env.local evals/retrieval.ts",
+    "eval:agent": "node --env-file=.env.local evals/agent.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexphdz/owlie.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/alexphdz/owlie/issues"
+  },
+  "homepage": "https://github.com/alexphdz/owlie#readme",
+  "devDependencies": {
+    "supabase": "^3.6.0"
+  },
+  "private": true
+}

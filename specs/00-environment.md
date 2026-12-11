@@ -14,7 +14,8 @@ A working local Supabase stack, a CLI that runs, and secrets in place, so Phase 
 | Runtime for eval scripts | **Node 25** (already installed, strips TS types natively) | No Deno install needed. Edge Functions still run in Deno inside the Supabase container. |
 | Where embeddings are computed | **Inside Edge Functions only** (`Supabase.ai.Session("gte-small")`) | The model ships with the Edge Runtime. Seed and evals get vectors by calling a small `embed` function (Phase 1). |
 | Secrets location | `supabase/functions/.env` (gitignored), template in `.env.example` | Picked up by `supabase functions serve --env-file`. |
-| Edge runtime policy | `per_worker` in `config.toml` | Required locally so `EdgeRuntime.waitUntil` background work survives after the HTTP response. |
+| Edge runtime policy | `per_worker` in `supabase/config.jsonc` (CLI 3.x default) | Required locally so `EdgeRuntime.waitUntil` background work survives after the HTTP response. |
+| How the CLI is run | Pinned devDependency `supabase@3.6.0`, invoked as `./node_modules/.bin/supabase` or `npm run supabase -- <cmd>` | Homebrew refused (outdated Xcode CLT) and the brew binary 2.107.0 is killed on launch. `npx supabase` without a version resolves to that broken PATH binary. |
 
 ## Prerequisites (verified 2026-12-10)
 
@@ -30,11 +31,11 @@ A working local Supabase stack, a CLI that runs, and secrets in place, so Phase 
 ### 1. Reinstall the Supabase CLI
 
 ```bash
-brew reinstall supabase
-supabase --version        # expect 3.x
+npm i -D supabase@3.6.0
+./node_modules/.bin/supabase --version   # 3.6.0
 ```
 
-Requires user permission (system change). Fallback if Homebrew fails: `npx supabase@latest --version` and prefix every command below with `npx`.
+Outcome 2026-12-10: `brew reinstall supabase` failed ("Command Line Tools are too outdated"). The pinned devDependency works and is what every command below uses (`supabase` = `./node_modules/.bin/supabase`).
 
 ### 2. Confirm Docker is running
 
@@ -51,12 +52,7 @@ cd owlie
 supabase init           # creates supabase/config.toml
 ```
 
-Answer "no" to IDE settings prompts. Then edit `supabase/config.toml`:
-
-```toml
-[edge_runtime]
-policy = "per_worker"
-```
+Answer "no" to IDE settings prompts. CLI 3.x writes `supabase/config.jsonc`; verify it has `"edge_runtime": { "policy": "per_worker" }` (the 3.6.0 default) and `"seed": { "sql_paths": ["./seed.sql"] }`.
 
 ### 4. Start the local stack
 
@@ -102,12 +98,12 @@ curl -s http://127.0.0.1:54321/functions/v1/ping \
 
 ## Verification checklist
 
-- [ ] `supabase --version` prints 3.x without being killed.
+- [x] `./node_modules/.bin/supabase --version` prints 3.6.0.
 - [ ] `supabase status` lists API, DB, Studio, Realtime and Edge Runtime as running.
 - [ ] `curl $SUPABASE_URL/rest/v1/ -H "apikey: $SUPABASE_ANON_KEY"` returns HTTP 200.
 - [ ] `ping` function returns `{"ok":true,"runtime":"edge"}`.
-- [ ] `supabase/functions/.env` exists, contains `ANTHROPIC_API_KEY`, and `git status` does not show it.
-- [ ] `config.toml` has `edge_runtime.policy = "per_worker"`.
+- [x] `supabase/functions/.env` exists, contains `ANTHROPIC_API_KEY`, and `git status` does not show it.
+- [x] `config.jsonc` has `edge_runtime.policy = "per_worker"` (verified).
 
 ## Exit criteria
 
