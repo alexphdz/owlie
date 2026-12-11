@@ -1,5 +1,6 @@
 // POST {"alert": "..."} → 202 {"incident_id"}; the investigation continues in the background.
 import Anthropic from "npm:@anthropic-ai/sdk";
+import { json, preflight } from "../_shared/cors.ts";
 import { embed } from "../_shared/embed.ts";
 import { matchIncidents, serviceClient, type Match } from "../_shared/db.ts";
 import {
@@ -28,24 +29,25 @@ type Hypothesis = { id: number; cause: string; status: "open" | "discarded" | "c
 // ---------- HTTP handler ----------
 
 Deno.serve(async (req) => {
-  if (req.method !== "POST") return Response.json({ error: "POST only" }, { status: 405 });
+  const pf = preflight(req); if (pf) return pf;
+  if (req.method !== "POST") return json({ error: "POST only" }, { status: 405 });
   let body: { alert?: unknown };
   try {
     body = await req.json();
   } catch {
-    return Response.json({ error: "invalid JSON" }, { status: 400 });
+    return json({ error: "invalid JSON" }, { status: 400 });
   }
   const alert = sanitizeAlert(body.alert);
   if (!alert) {
-    return Response.json({ error: `alert must be a string of 1 to ${MAX_ALERT_CHARS} characters` }, { status: 400 });
+    return json({ error: `alert must be a string of 1 to ${MAX_ALERT_CHARS} characters` }, { status: 400 });
   }
 
   const db = serviceClient();
   const { data, error } = await db.from("incidents").insert({ alert }).select("id").single();
-  if (error || !data) return Response.json({ error: error?.message ?? "insert failed" }, { status: 500 });
+  if (error || !data) return json({ error: error?.message ?? "insert failed" }, { status: 500 });
 
   EdgeRuntime.waitUntil(investigate(db, data.id, alert));
-  return Response.json({ incident_id: data.id }, { status: 202 });
+  return json({ incident_id: data.id }, { status: 202 });
 });
 
 function sanitizeAlert(input: unknown): string | null {
