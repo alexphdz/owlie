@@ -18,7 +18,7 @@ const MODEL = "claude-sonnet-5-5";
 const MAX_ITERATIONS = 12;
 const MAX_HYPOTHESES = 5;
 const MIN_CONFIDENCE = 70;
-const SIMILARITY_FLOOR = 0.75;
+const SIMILARITY_FLOOR = 0.91; // measured: true precedents 0.92-0.99, best unrelated match 0.84-0.89
 const MAX_ALERT_CHARS = 20000;
 
 type Db = ReturnType<typeof serviceClient>;
@@ -229,8 +229,8 @@ function formatMatches(matches: Match[]): string {
   const lines = matches.map((m) =>
     `- precedent_id ${m.id} (similarity ${m.similarity.toFixed(2)})\n  alert: ${truncate(m.alert.replace(/\s+/g, " "), 240)}\n  real cause: ${m.real_cause}\n  fix: ${m.fix}`);
   const note = matches[0].similarity < SIMILARITY_FLOOR
-    ? `\nNote: best similarity ${matches[0].similarity.toFixed(2)} is below ${SIMILARITY_FLOOR}. There are no clear precedents; treat these as weak hints only.`
-    : "";
+    ? `\nNote: best similarity ${matches[0].similarity.toFixed(2)} is below ${SIMILARITY_FLOOR}. In this index, unrelated incidents score 0.84-0.89, so there is NO clear precedent; treat these as weak hints only.`
+    : `\nNote: similarity ${SIMILARITY_FLOOR} or higher indicates a real precedent in this index; below it, incidents are unrelated.`;
   return lines.join("\n") + note;
 }
 

@@ -7,7 +7,9 @@
     "db:reset": "supabase db reset",
     "functions:serve": "supabase functions serve --env-file supabase/functions/.env",
     "eval:retrieval": "node --env-file=.env.local evals/retrieval.ts",
-    "eval:agent": "node --env-file=.env.local evals/agent.ts"
+    "eval:agent": "node --env-file=.env.local evals/agent.ts",
+    "demo:reset": "supabase db reset && curl -s -X POST http://127.0.0.1:54321/functions/v1/embed -H \"Authorization: Bearer $SUPABASE_SERVICE_ROLE_KEY\" -H 'Content-Type: application/json' -d '{\"backfill\":true}'",
+    "demo:ui": "python3 -m http.server 8080 --bind 127.0.0.1"
   },
   "repository": {
     "type": "git",
