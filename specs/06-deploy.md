@@ -35,6 +35,12 @@ Keys come from `supabase projects api-keys --project-ref <ref>`.
 
 Done. Migration applied by the Supabase GitHub integration; grants added in `20261211000000_grants.sql`; secret set and functions deployed with `--yes`; seed applied with `db query --remote --yes --file` (insert) plus a separate `setval`; backfill returned `{"embedded":10}`; retrieval eval 10/10; smoke test OK. Keys saved in `.env.cloud` (gitignored).
 
+## Hosting findings 2026-12-11
+
+- GitHub Pages built fine but `*.github.io` timed out from the venue network.
+- Supabase Storage public bucket and Edge Functions both serve HTML as `text/plain` with `nosniff` (anti-phishing on `*.supabase.co`), so Supabase cannot host the page. The `app` function stays deployed but is not usable as a page.
+- Fallback that always works: `python3 -m http.server 8090` in the repo root; `config.js` already points at the cloud backend.
+
 ## Notes
 
 - The anon key is public by design; RLS allows select only. Service role and Anthropic keys never leave the function.

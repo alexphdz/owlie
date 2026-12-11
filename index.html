@@ -7,67 +7,70 @@
 <link rel="icon" type="image/svg+xml" href="design/assets/logos/owlie-favicon.svg">
 <link rel="stylesheet" href="design/tokens.css">
 <link rel="stylesheet" href="design/owlie.css">
+<script src="config.js"></script>
 </head>
 <body>
-<!-- Lucide icons (lucide-static 1.89.0, ISC). Referenced with <use href="#i-…">. -->
+<!-- Lucide icons (lucide-static 1.89.0, ISC). Used via <use href="#i-…">. -->
 <svg hidden xmlns="http://www.w3.org/2000/svg">
   <symbol id="i-loader-circle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
-  <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+  <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
   <symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
   <symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
   <symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></symbol>
-  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
   <symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></symbol>
   <symbol id="i-git-branch" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
   <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
   <symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/></symbol>
   <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742"/><path d="m2 2 20 20"/><path d="M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05"/></symbol>
-  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
-  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
 </svg>
 
-<header class="o-header">
+<header class="hdr">
   <img src="design/assets/logos/owlie-lockup.svg" alt="Owlie">
-  <span class="o-muted body-s">On-call diagnosis agent</span>
-  <span class="o-spacer"></span>
-  <form id="cfg" class="o-config" hidden>
-    <input id="cfg-url" class="o-input o-input--sm" placeholder="Supabase URL" aria-label="Supabase URL">
-    <input id="cfg-key" class="o-input o-input--sm" placeholder="anon key" type="password" aria-label="anon key">
-    <button id="cfg-save" class="o-btn o-btn--sm" type="submit">Connect</button>
-  </form>
-  <button id="cfg-toggle" class="o-btn o-btn--sm" type="button">Connection</button>
+  <div class="hdr-right">
+    <span id="conn" class="conn caption"><svg class="ic ic-14"><use href="#i-circle-check"/></svg><span id="conn-label">Connected</span></span>
+  </div>
 </header>
 
-<main class="o-main">
-  <section class="o-region o-region--alert">
-    <div class="o-kicker">Alert</div>
-    <div class="o-stack">
-      <textarea id="alert" class="o-textarea" placeholder="Paste the alert or a log fragment" aria-label="Alert"></textarea>
-      <div style="display:flex;align-items:center;gap:var(--space-3)">
-        <button id="investigate" class="o-btn o-btn--primary" disabled>Investigate <svg class="o-ic"><use href="#i-arrow-right"/></svg></button>
-        <span id="alert-msg" class="o-msg"></span>
+<main class="regions">
+  <div class="r-left">
+    <section class="r-alert">
+      <div class="row"><label for="alert" class="technical-label kicker">Alert</label><button id="new-alert" class="link caption" type="button" hidden>New alert</button></div>
+      <textarea id="alert" class="ta technical" rows="8" placeholder="Paste the alert or a log fragment"></textarea>
+      <div style="display:flex;align-items:center;gap:var(--space-3);flex-wrap:wrap">
+        <button id="investigate" class="btn body-m" type="button" disabled>Investigate</button>
+        <span id="alert-msg" class="msg body-s"></span>
       </div>
-    </div>
-    <div class="o-kicker" style="margin-top:var(--space-6)"><svg class="o-ic o-ic--14"><use href="#i-history"/></svg> Recent incidents</div>
-    <ul id="recent" class="o-list"><li class="o-empty">Loading…</li></ul>
+    </section>
+    <section class="r-recent">
+      <h2 class="technical-label kicker">Recent incidents</h2>
+      <ul id="recent" class="recent"><li><span class="placeholder body-s" style="display:block;padding:10px var(--space-2)">Loading…</span></li></ul>
+    </section>
+  </div>
+
+  <section class="r-inv">
+    <div class="row"><h2 class="technical-label kicker">Investigation<span id="incident-label"></span></h2><span id="incident-status"></span></div>
+    <ol id="timeline" class="tl"><li><p class="body-l placeholder">Select or start an incident.</p></li></ol>
   </section>
 
-  <section class="o-region o-region--investigation">
-    <div class="o-kicker">Investigation <span id="incident-label" class="o-mono"></span> <span id="incident-status"></span></div>
-    <ul id="timeline" class="o-timeline"><li class="o-empty">Select or start an incident.</li></ul>
-  </section>
-
-  <section class="o-region o-region--verdict">
-    <div class="o-kicker">Verdict</div>
-    <div id="report" class="o-verdict"><p class="o-empty">No outcome yet.</p></div>
-    <form id="close-form" class="o-closeform" hidden>
-      <h3 class="product-h3">Close incident</h3>
-      <p class="o-note" style="margin:var(--space-1) 0 var(--space-3)">What actually happened. Owlie will use this the next time it sees something similar.</p>
-      <label class="o-field"><span>Real cause</span><textarea name="real_cause" class="o-textarea" required minlength="10" maxlength="2000"></textarea></label>
-      <label class="o-field"><span>Fix</span><textarea name="fix" class="o-textarea" required minlength="10" maxlength="2000"></textarea></label>
-      <div style="display:flex;align-items:center;gap:var(--space-3);margin-top:var(--space-3)">
-        <button type="submit" class="o-btn o-btn--primary">Close and save as precedent</button>
-        <span id="close-msg" class="o-msg"></span>
+  <section class="r-verdict">
+    <h2 class="technical-label kicker">Verdict</h2>
+    <div id="report" class="verdict"><p class="body-l placeholder">Select or start an incident.</p></div>
+    <hr id="close-hr" class="hr" hidden>
+    <form id="close-form" class="closeform" hidden>
+      <div style="display:flex;flex-direction:column;gap:var(--space-1)">
+        <h3 class="product-h3">Close incident</h3>
+        <p class="body-s note">What actually happened. Owlie will use this the next time it sees something similar.</p>
+      </div>
+      <div class="field"><label for="real-cause" class="caption">Real cause</label><textarea id="real-cause" name="real_cause" class="body-m" rows="3" required minlength="10" maxlength="2000"></textarea></div>
+      <div class="field"><label for="fix" class="caption">Fix</label><textarea id="fix" name="fix" class="body-m" rows="3" required minlength="10" maxlength="2000"></textarea></div>
+      <div style="display:flex;align-items:center;gap:var(--space-3)">
+        <button type="submit" class="btn body-m">Close and save as precedent</button>
+        <span id="close-msg" class="msg body-s"></span>
       </div>
     </form>
   </section>
@@ -78,66 +81,57 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const icon = (name, cls = "") => `<svg class="o-ic ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+const icon = (name, cls = "") => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
 
-// ---------- design-system mappings (see design/README.md) ----------
+// ---------- design-system mappings (design/README.md) ----------
 const STATUS = {
-  investigating: { state: "investigating", icon: "loader-circle", label: "Investigating", spin: true },
-  reported:      { state: "healthy",       icon: "circle-check",  label: "Reported" },
-  escalated:     { state: "attention",     icon: "triangle-alert", label: "Escalated" },
-  resolved:      { state: "unknown",       icon: "shield-check",  label: "Resolved" },
+  investigating: { tone: "investigating", icon: "loader-circle", label: "Investigating", spin: true },
+  reported:      { tone: "neutral",       icon: "file-text",     label: "Reported" },
+  escalated:     { tone: "attention",     icon: "triangle-alert", label: "Escalated" },
+  resolved:      { tone: "healthy",       icon: "circle-check",  label: "Resolved" },
 };
-const SEVERITY = { low: "unknown", medium: "attention", high: "critical", critical: "critical" };
+const SEVERITY = { low: ["neutral", "circle-help"], medium: ["neutral", "circle-alert"], high: ["attention", "triangle-alert"], critical: ["critical", "circle-x"] };
 const STEP_ICON = { search: "scan-search", hypothesis: "git-branch", discard: "circle-x", confirm: "circle-check", report: "file-text", escalate: "bell-ring" };
-const STRONG_MATCH = 0.91;
+const STRONG = 0.91;
 
-const badge = (status) => {
-  const s = STATUS[status] ?? { state: "unknown", icon: "circle-help", label: status };
-  return `<span class="o-badge o-badge--${s.state}">${icon(s.icon, "o-ic--14" + (s.spin ? " o-ic--spin" : ""))}<span>${esc(s.label)}</span></span>`;
+const badge = (status, size = "body-s") => {
+  const s = STATUS[status] ?? { tone: "neutral", icon: "circle-help", label: status };
+  return `<span class="badge ${size} badge-${s.tone}">${icon(s.icon, "ic-14" + (s.spin ? " ic-spin" : ""))}${esc(s.label)}</span>`;
 };
-const severityBadge = (sev) => `<span class="o-badge o-badge--${SEVERITY[sev] ?? "unknown"}">${icon(SEVERITY[sev] === "critical" ? "circle-x" : SEVERITY[sev] === "attention" ? "triangle-alert" : "circle-help", "o-ic--14")}<span>${esc(sev)} severity</span></span>`;
+const sevBadge = (sev) => { const [tone, ic] = SEVERITY[sev] ?? SEVERITY.low; return `<span class="badge body-s badge-${tone}">${icon(ic, "ic-14")}${esc(sev[0].toUpperCase() + sev.slice(1))} severity</span>`; };
 const relTime = (iso) => {
   const d = (Date.now() - new Date(iso).getTime()) / 1000;
   if (d < 60) return "just now"; if (d < 3600) return `${Math.floor(d / 60)} min ago`;
-  if (d < 86400) return `${Math.floor(d / 3600)} h ago`; return `${Math.floor(d / 86400)} days ago`;
+  if (d < 86400) return `${Math.floor(d / 3600)} h ago`; const days = Math.floor(d / 86400); return `${days} day${days === 1 ? "" : "s"} ago`;
 };
+const fmtUsage = (u) => u ? `<p class="technical usage">${u.iterations} iterations · ${u.input_tokens.toLocaleString()} + ${u.output_tokens.toLocaleString()} tokens · ${(u.duration_ms / 1000).toFixed(1)} s</p>` : "";
 
-// ---------- config ----------
-const cfg = { url: "", key: "" };
-try { Object.assign(cfg, JSON.parse(localStorage.getItem("owlie.cfg") || "{}")); } catch {}
-$("cfg-url").value = cfg.url || "http://127.0.0.1:54321";
-$("cfg-key").value = cfg.key || "";
-$("cfg").hidden = Boolean(cfg.key);
-$("cfg-toggle").hidden = !cfg.key;
-$("cfg-toggle").onclick = () => { $("cfg").hidden = false; $("cfg-toggle").hidden = true; };
-$("cfg").onsubmit = (e) => {
-  e.preventDefault();
-  cfg.url = $("cfg-url").value.trim(); cfg.key = $("cfg-key").value.trim();
-  try { localStorage.setItem("owlie.cfg", JSON.stringify(cfg)); } catch {}
-  location.reload();
-};
-if (!cfg.key) $("alert-msg").textContent = "Enter the Supabase URL and anon key, then Connect.";
+// ---------- config: config.js (local project), optional localStorage override ----------
+const cfg = { url: window.OWLIE_CONFIG?.url ?? "", key: window.OWLIE_CONFIG?.anonKey ?? "" };
+try { const o = JSON.parse(localStorage.getItem("owlie.cfg") || "{}"); if (o.url && o.key) Object.assign(cfg, o); } catch {}
+const connected = Boolean(cfg.url && cfg.key);
+$("conn").classList.toggle("is-off", !connected);
+$("conn-label").textContent = connected ? "Connected" : "Not connected";
+$("conn").querySelector("use").setAttribute("href", connected ? "#i-circle-check" : "#i-triangle-alert");
+if (!connected) setMsg("alert-msg", "config.js is missing the Supabase URL or anon key.");
 
-const sb = cfg.key ? createClient(cfg.url, cfg.key) : null;
-let current = null;
-let channel = null;
-let lastStepAt = 0;
-let staleTimer = null;
+const sb = connected ? createClient(cfg.url, cfg.key) : null;
+let current = null, channel = null, lastStepAt = 0, staleTimer = null;
 
-$("alert").oninput = () => { $("investigate").disabled = !sb || !$("alert").value.trim(); };
+function setMsg(id, text, isError = false) { const el = $(id); el.textContent = text; el.classList.toggle("is-error", isError); }
+$("alert").oninput = () => { $("investigate").disabled = !sb || !$("alert").value.trim() || $("alert").readOnly; };
 
 // ---------- recent incidents ----------
 async function loadRecent() {
-  if (!sb) { $("recent").innerHTML = `<li class="o-empty">Not connected.</li>`; return; }
+  if (!sb) { $("recent").innerHTML = `<li><span class="placeholder body-s" style="display:block;padding:10px var(--space-2)">Not connected.</span></li>`; return; }
   const { data, error } = await sb.from("incidents").select("id, status, alert, created_at").order("created_at", { ascending: false }).limit(20);
   if (error) return console.error(error);
-  if (!data.length) { $("recent").innerHTML = `<li class="o-empty">No incidents yet.</li>`; return; }
-  $("recent").innerHTML = data.map((i) =>
-    `<li data-id="${i.id}" class="${i.id === current ? "is-active" : ""}" title="${esc(relTime(i.created_at))}">
-      <span class="o-id">#${i.id}</span>
-      <span class="o-title">${esc(i.alert.split("\n")[0].slice(0, 80))}</span>
-      ${badge(i.status)}
-    </li>`).join("");
+  if (!data.length) { $("recent").innerHTML = `<li><span class="placeholder body-s" style="display:block;padding:10px var(--space-2)">No incidents yet.</span></li>`; return; }
+  $("recent").innerHTML = data.map((i) => `
+    <li data-id="${i.id}" class="${i.id === current ? "is-active" : ""}"><button type="button">
+      <span class="l1"><span class="technical id">#${i.id}</span><span class="technical first">${esc(i.alert.split("\n")[0])}</span></span>
+      <span class="l2">${badge(i.status, "caption")}<span class="caption when">${esc(relTime(i.created_at))}</span></span>
+    </button></li>`).join("");
 }
 $("recent").onclick = (e) => { const li = e.target.closest("li[data-id]"); if (li) select(Number(li.dataset.id)); };
 
@@ -146,21 +140,33 @@ $("investigate").onclick = async () => {
   if (!sb) return;
   const alert = $("alert").value.trim();
   if (!alert) return;
-  if (alert.length > 20000) { msg("alert-msg", "The alert is longer than 20,000 characters.", true); return; }
+  if (alert.length > 20000) { setMsg("alert-msg", "The alert is longer than 20,000 characters.", true); return; }
   $("investigate").disabled = true;
-  msg("alert-msg", "Starting…");
+  setMsg("alert-msg", "Starting…");
   const { data, error } = await sb.functions.invoke("investigate", { body: { alert } });
-  if (error) { msg("alert-msg", "Could not start: " + (error.message || error), true); $("investigate").disabled = false; return; }
-  msg("alert-msg", `Incident #${data.incident_id} started.`);
+  if (error) { setMsg("alert-msg", "Could not start: " + (error.message || error), true); $("investigate").disabled = false; return; }
+  setMsg("alert-msg", "");
   await select(data.incident_id);
-  loadRecent();
 };
-function msg(id, text, isError = false) { const el = $(id); el.textContent = text; el.className = "o-msg" + (isError ? " o-msg--error" : ""); }
+
+function newAlert() {
+  current = null;
+  if (channel) { sb.removeChannel(channel); channel = null; }
+  clearTimeout(staleTimer);
+  $("alert").value = ""; $("alert").readOnly = false; $("alert").focus();
+  $("new-alert").hidden = true; $("investigate").disabled = true; setMsg("alert-msg", "");
+  $("incident-label").textContent = ""; $("incident-status").innerHTML = "";
+  $("timeline").innerHTML = `<li><p class="body-l placeholder">Select or start an incident.</p></li>`;
+  $("report").innerHTML = `<p class="body-l placeholder">Select or start an incident.</p>`;
+  $("close-form").hidden = true; $("close-hr").hidden = true;
+  loadRecent();
+}
+$("new-alert").onclick = newAlert;
 
 // ---------- selection + realtime ----------
 async function select(id) {
   current = id;
-  $("incident-label").textContent = `#${id}`;
+  $("incident-label").textContent = ` · #${id}`;
   if (channel) { sb.removeChannel(channel); channel = null; }
   clearTimeout(staleTimer);
 
@@ -168,147 +174,129 @@ async function select(id) {
     sb.from("steps").select("*").eq("incident_id", id).order("created_at"),
     sb.from("incidents").select("*").eq("id", id).single(),
   ]);
-
-  $("alert").value = inc?.alert ?? "";
-  $("alert").readOnly = true;
-  $("investigate").disabled = true;
-  msg("alert-msg", "");
+  $("alert").value = inc?.alert ?? ""; $("alert").readOnly = true; $("investigate").disabled = true; $("new-alert").hidden = false;
 
   $("timeline").innerHTML = "";
   (steps || []).forEach(renderStep);
   if (!steps?.length) {
     $("timeline").innerHTML = inc?.status === "resolved" && !inc.report
-      ? `<li class="o-empty">Resolved before Owlie existed. No investigation recorded.</li>`
-      : `<li class="o-empty">Waiting for the first step…</li>`;
+      ? `<li><p class="body-l placeholder">Resolved before Owlie existed. No investigation recorded.</p></li>`
+      : `<li><p class="body-l placeholder">Waiting for the first step…</p></li>`;
   }
   renderOutcome(inc);
+  loadRecent();
 
   channel = sb.channel(`incident-${id}`)
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "steps", filter: `incident_id=eq.${id}` },
-        (p) => { if ($("timeline").querySelector(".o-empty")) $("timeline").innerHTML = ""; renderStep(p.new); })
+        (p) => { if ($("timeline").querySelector(".placeholder")) $("timeline").innerHTML = ""; renderStep(p.new); })
     .on("postgres_changes", { event: "UPDATE", schema: "public", table: "incidents", filter: `id=eq.${id}` },
         (p) => { renderOutcome({ ...inc, ...p.new }); loadRecent(); })
     .subscribe();
-  loadRecent();
-}
-
-function newAlert() {
-  current = null;
-  if (channel) { sb.removeChannel(channel); channel = null; }
-  $("alert").value = ""; $("alert").readOnly = false; $("alert").focus();
-  $("incident-label").textContent = ""; $("incident-status").innerHTML = "";
-  $("timeline").innerHTML = `<li class="o-empty">Select or start an incident.</li>`;
-  $("report").innerHTML = `<p class="o-empty">No outcome yet.</p>`;
-  $("close-form").hidden = true;
-  loadRecent();
 }
 
 function renderStep(s) {
   lastStepAt = Date.now();
   const li = document.createElement("li");
-  li.className = `o-step o-step--${s.kind}`;
-  let extra = "";
+  li.className = `step step-${s.kind}`;
+  let matches = "";
   if (s.kind === "search" && s.payload?.matches?.length) {
-    extra = `<span class="o-matches">${s.payload.matches.map((m) =>
-      `<span class="o-match ${m.similarity >= STRONG_MATCH ? "is-strong" : ""}" data-id="${m.id}">#${m.id} · ${m.similarity.toFixed(2)}</span>`).join("")}</span>`;
+    matches = `<div class="matches">${s.payload.matches.map((m) =>
+      `<button type="button" class="technical match ${m.similarity >= STRONG ? "is-strong" : ""}" data-id="${m.id}">#${m.id} · ${m.similarity.toFixed(2)}</button>`).join("")}</div>`;
   }
-  li.innerHTML = `<span class="o-marker">${icon(STEP_ICON[s.kind] ?? "circle-help")}</span>
-    <div><span class="o-kicker o-kind">${esc(s.kind)}</span><div class="o-body">${esc(s.content)}</div>${extra}</div>`;
+  li.innerHTML = `<div class="rail"><span class="node">${icon(STEP_ICON[s.kind] ?? "circle-help")}</span><span class="line"></span></div>
+    <div class="body"><span class="technical-label kind">${esc(s.kind)}</span><p class="body-m text">${esc(s.content)}</p>${matches}</div>`;
   $("timeline").appendChild(li);
   li.scrollIntoView({ block: "nearest" });
 }
-$("timeline").onclick = (e) => { const m = e.target.closest(".o-match[data-id]"); if (m) select(Number(m.dataset.id)); };
+$("timeline").onclick = (e) => { const m = e.target.closest(".match[data-id]"); if (m) select(Number(m.dataset.id)); };
 
 async function renderOutcome(inc) {
   if (!inc) return;
   $("incident-status").innerHTML = badge(inc.status);
   const r = inc.report;
-  const form = $("close-form");
-  form.hidden = !(inc.status === "reported" || inc.status === "escalated");
+  const canClose = inc.status === "reported" || inc.status === "escalated";
+  $("close-form").hidden = !canClose; $("close-hr").hidden = !canClose;
   clearTimeout(staleTimer);
 
   if (inc.status === "investigating") {
-    $("report").innerHTML = `<p class="o-empty">Investigating…</p>`;
+    $("report").innerHTML = `<p class="body-l placeholder">Investigating…</p>`;
     staleTimer = setTimeout(() => {
-      if (current === inc.id && Date.now() - lastStepAt > 90_000) {
-        $("report").innerHTML = `<p class="o-note">No activity for over a minute. The investigation may have been interrupted.</p>`;
-      }
+      if (current === inc.id && Date.now() - lastStepAt > 90_000)
+        $("report").innerHTML = `<p class="body-l note">No activity for over a minute. The investigation may have been interrupted.</p>`;
     }, 90_000);
     return;
   }
-  if (!r) {
-    // Seeded precedent: resolved without an investigation.
-    $("report").innerHTML = `<div class="o-decision">${badge(inc.status)}</div>${resolvedBlock(inc)}`;
-    return;
-  }
-
-  const usage = inc.usage ? `<p class="o-usage">${inc.usage.iterations} iterations · ${inc.usage.input_tokens.toLocaleString()} + ${inc.usage.output_tokens.toLocaleString()} tokens · ${(inc.usage.duration_ms / 1000).toFixed(1)} s</p>` : "";
+  if (!r) { $("report").innerHTML = `<div class="decision"><h1 class="product-h1">Resolved</h1></div>${happened(inc)}`; return; }
 
   if (r.decision === "report") {
-    const precedent = r.precedent_id ? await precedentCard(r.precedent_id, inc.id) : `<p class="o-note" style="margin-bottom:var(--space-4)">No precedent used.</p>`;
+    const precedent = r.precedent_id ? await precedentCard(r.precedent_id, inc.id) : `<p class="body-s note">No precedent used.</p>`;
     $("report").innerHTML = `
-      <div class="o-decision">
-        ${badge(inc.status)} ${severityBadge(r.severity)}
-        <span class="o-wake ${r.wake_human ? "o-wake--yes" : "o-wake--no"}">${icon(r.wake_human ? "bell-ring" : "bell-off", "o-ic--14")}Wake a human: ${r.wake_human ? "Yes" : "No"}</span>
+      <div class="decision"><h1 class="product-h1">Report</h1>${sevBadge(r.severity)}</div>
+      <div class="wake ${r.wake_human ? "" : "wake-no"}"><span>${icon(r.wake_human ? "bell-ring" : "bell-off", "ic-24")}<span class="product-h3">Wake a human</span></span><span class="display-m">${r.wake_human ? "Yes" : "No"}</span></div>
+      <div class="block">
+        <div class="block-head"><h3 class="technical-label kicker">Probable cause</h3><span class="body-m confidence" style="white-space:nowrap"><b>${r.confidence}%</b> confidence</span></div>
+        <p class="product-h2">${esc(r.probable_cause)}</p>
+        <p class="body-l">${esc(r.summary)}</p>
       </div>
-      <p class="o-cause">${esc(r.probable_cause)}</p>
-      <p class="o-confidence">Confidence <span class="o-mono">${r.confidence}%</span></p>
-      <p class="o-summary">${esc(r.summary)}</p>
-      <h3 class="caption o-muted">Recommended steps</h3>
-      <ol>${(r.recommended_steps || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+      <div class="block">
+        <div class="block-head" style="align-items:center"><h3 class="technical-label kicker">Recommended steps</h3><button type="button" id="copy-steps" class="btn-ghost caption">${icon("copy", "ic-14")}Copy steps</button></div>
+        <ol class="steps">${(r.recommended_steps || []).map((x, i) => `<li><span class="technical n">${i + 1}</span><span class="body-m">${esc(x)}</span></li>`).join("")}</ol>
+      </div>
       ${precedent}
-      ${inc.status === "resolved" ? resolvedBlock(inc) : ""}
-      ${usage}`;
+      ${fmtUsage(inc.usage)}
+      ${inc.status === "resolved" ? happened(inc) : ""}`;
+    $("copy-steps").onclick = () => navigator.clipboard?.writeText((r.recommended_steps || []).map((x, i) => `${i + 1}. ${x}`).join("\n"));
   } else {
     $("report").innerHTML = `
-      <div class="o-decision">${badge(inc.status)} ${severityBadge(r.severity)}</div>
-      <p class="o-cause">${esc(r.reason)}</p>
-      <h3 class="caption o-muted">Already ruled out</h3>
-      ${r.ruled_out?.length ? `<ul>${r.ruled_out.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="o-note" style="margin-bottom:var(--space-4)">Nothing was ruled out yet.</p>`}
-      ${r.source === "code" ? `<p class="o-note" style="margin-bottom:var(--space-4)">Owlie stopped itself: ${esc(r.reason)}</p>` : ""}
-      ${inc.status === "resolved" ? resolvedBlock(inc) : ""}
-      ${usage}`;
+      <div class="decision"><h1 class="product-h1">Escalated to a human</h1>${sevBadge(r.severity)}</div>
+      <div class="human">${icon("user-round", "ic-24")}<span class="product-h3">A human is needed</span></div>
+      <div class="block"><h3 class="technical-label kicker">Reason</h3><p class="product-h2">${esc(r.reason)}</p></div>
+      <div class="block">
+        <h3 class="technical-label kicker">Already ruled out</h3>
+        ${r.ruled_out?.length ? `<ul class="ruled">${r.ruled_out.map((x) => `<li>${icon("circle-x", "ic-14")}<span class="body-m">${esc(x)}</span></li>`).join("")}</ul>` : `<p class="body-m note">Nothing was ruled out yet.</p>`}
+      </div>
+      ${r.source === "code" ? `<p class="body-s note">Owlie stopped itself: ${esc(r.reason)}</p>` : ""}
+      ${fmtUsage(inc.usage)}
+      ${inc.status === "resolved" ? happened(inc) : ""}`;
   }
 }
 
-function resolvedBlock(inc) {
-  return `<h3 class="caption o-muted">What actually happened</h3>
-    <dl class="o-precedent" style="cursor:default;display:grid"><dt>Real cause</dt><dd>${esc(inc.real_cause)}</dd><dt>Fix</dt><dd>${esc(inc.fix)}</dd></dl>
-    <p class="o-note" style="margin-bottom:var(--space-4)">This incident is now a precedent.</p>`;
+function happened(inc) {
+  return `<div class="happened">
+    <h3 class="product-h3">What actually happened</h3>
+    <div class="kv"><span class="caption">Real cause</span><p class="body-l">${esc(inc.real_cause)}</p></div>
+    <div class="kv"><span class="caption">Fix</span><p class="body-l">${esc(inc.fix)}</p></div>
+    <p class="body-s note">This incident is now a precedent.</p>
+  </div>`;
 }
 
 async function precedentCard(id, forIncident) {
-  const { data: p } = await sb.from("incidents").select("id, alert, real_cause, fix, created_at").eq("id", id).maybeSingle();
+  const [{ data: p }, { data: s }] = await Promise.all([
+    sb.from("incidents").select("id, alert, real_cause, fix, created_at").eq("id", id).maybeSingle(),
+    sb.from("steps").select("payload").eq("incident_id", forIncident).eq("kind", "search"),
+  ]);
   if (!p) return "";
-  const { data: s } = await sb.from("steps").select("payload").eq("incident_id", forIncident).eq("kind", "search").limit(5);
   let sim = null;
   for (const row of s || []) for (const m of row.payload?.matches || []) if (m.id === id) sim = Math.max(sim ?? 0, m.similarity);
-  return `<div class="o-precedent" data-id="${p.id}" role="button" tabindex="0">
-    <div class="o-kicker">Precedent #${p.id}${sim != null ? ` · similarity ${sim.toFixed(2)}` : ""} · ${esc(relTime(p.created_at))}</div>
-    <div class="o-alert-line">${esc(p.alert.split("\n")[0])}</div>
-    <dl><dt>Real cause</dt><dd>${esc(p.real_cause)}</dd><dt>Fix</dt><dd>${esc(p.fix)}</dd></dl>
-  </div>`;
+  return `<button type="button" class="precedent" data-id="${p.id}">
+    <span class="ph"><span class="technical"><b>Precedent #${p.id}</b>${sim != null ? ` · similarity ${sim.toFixed(2)}` : ""} · ${esc(relTime(p.created_at))}</span>${icon("arrow-up-right")}</span>
+    <span class="technical first">${esc(p.alert.split("\n")[0])}</span>
+    <span class="kv"><span class="caption">Real cause</span><span class="body-m">${esc(p.real_cause)}</span></span>
+    <span class="kv"><span class="caption">Fix</span><span class="body-m">${esc(p.fix)}</span></span>
+  </button>`;
 }
-$("report").onclick = (e) => { const c = e.target.closest(".o-precedent[data-id]"); if (c) select(Number(c.dataset.id)); };
+$("report").onclick = (e) => { const c = e.target.closest(".precedent[data-id]"); if (c) select(Number(c.dataset.id)); };
 
 // ---------- close ----------
 $("close-form").onsubmit = async (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
-  msg("close-msg", "Saving…");
-  const { data, error } = await sb.functions.invoke("close", {
-    body: { incident_id: current, real_cause: f.get("real_cause"), fix: f.get("fix") },
-  });
-  if (error) { msg("close-msg", "Error: " + (error.message || error), true); return; }
-  msg("close-msg", `Saved. #${data.incident_id} is now a precedent.`);
+  setMsg("close-msg", "Saving…");
+  const { data, error } = await sb.functions.invoke("close", { body: { incident_id: current, real_cause: f.get("real_cause"), fix: f.get("fix") } });
+  if (error) { setMsg("close-msg", "Error: " + (error.message || error), true); return; }
+  setMsg("close-msg", `Saved. #${data.incident_id} is now a precedent.`);
   e.target.reset();
 };
-
-// New alert: click the Alert kicker or press Escape in the textarea.
-document.querySelector(".o-region--alert .o-kicker").style.cursor = "pointer";
-document.querySelector(".o-region--alert .o-kicker").title = "New alert";
-document.querySelector(".o-region--alert .o-kicker").onclick = newAlert;
-$("alert").addEventListener("keydown", (e) => { if (e.key === "Escape" && $("alert").readOnly) newAlert(); });
 
 loadRecent();
 </script>

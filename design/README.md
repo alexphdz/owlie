@@ -1,6 +1,8 @@
 # Owlie frontend design system
 
-Source of truth: the Claude Design system **Owlie — Signal & Clarity** at https://claude.ai/artifact/2uTZpNVccP54eDkJQoDMUb. This folder is its export for the product, plus the thin product layer that maps Owlie's states onto it. Change foundations there, then copy `tokens.json` / `tokens.css` back here; never hand-edit values in `tokens.css`.
+Screens reference: the Claude Design canvas https://claude.ai/artifact/Ea4kiPyHUh5ACy5s6HrRCG (states 4.1–4.5, mobile report, components).
+
+Source of truth for foundations: the Claude Design system **Owlie — Signal & Clarity** at https://claude.ai/artifact/2uTZpNVccP54eDkJQoDMUb. This folder is its export for the product, plus the thin product layer that maps Owlie's states onto it. Change foundations there, then copy `tokens.json` / `tokens.css` back here; never hand-edit values in `tokens.css`.
 
 ```
 design/
@@ -34,37 +36,37 @@ Dark theme: set `data-theme="dark"` on `<html>`. Every token flips; `accent` bec
 | Incident status | State | Icon | Label |
 |---|---|---|---|
 | `investigating` | `investigating` | `loader-circle` (spins) | Investigating |
-| `reported` | `healthy` | `circle-check` | Reported |
+| `reported` | neutral (`neutral-100` ground, `text`) | `file-text` | Reported |
 | `escalated` | `attention` | `triangle-alert` | Escalated |
-| `resolved` | `unknown` (neutral, inactive) | `shield-check` | Resolved |
+| `resolved` | `healthy` | `circle-check` | Resolved |
 
-Badge: `.o-badge .o-badge--<state>` (24px, `radius-sm`, 14px icon, caption type).
+Badge: `.badge .badge-<tone>` (`radius-sm`, 14px icon, `body-s`; `caption` size in lists).
 
 ### Severity → StatusIndicator
 
 | Severity | State |
 |---|---|
-| `low` | `unknown` |
-| `medium` | `attention` |
-| `high` | `critical` |
-| `critical` | `critical` |
+| `low` | neutral, `circle-help` |
+| `medium` | neutral, `circle-alert` |
+| `high` | `attention`, `triangle-alert` |
+| `critical` | `critical`, `circle-x` |
 
 ### Wake a human
 
-`.o-wake--yes` is the only solid red element in the product (`status-critical` fill, white text, `bell-ring`). `.o-wake--no` is neutral with `bell-off`. It sits on the decision line of a report, first thing the eye lands on.
+`.wake` is a full-width `accent` block (Electric Blue, `on-accent` text, `bell-ring`, the answer in `display-m`). `.wake-no` is the same block on `neutral-100` with `bell-off`. It is the one accent fill in a report. An escalation shows `.human` instead: `status-attention-surface` with `user-round`, "A human is needed".
 
 ### Timeline step kinds
 
 | Kind | Icon | Treatment |
 |---|---|---|
-| `search` | `scan-search` | `text-muted`; matches as `#id · 0.99` mono chips, ≥ 0.91 in `accent-subtle` |
-| `hypothesis` | `git-branch` | `text` |
-| `discard` | `circle-x` | `text-muted` (dimmed, still legible — honesty, not error) |
-| `confirm` | `circle-check` | marker in `accent` on `accent-subtle`, body weight 500 |
-| `report` | `file-text` | marker in `accent` |
-| `escalate` | `bell-ring` | marker in `status-attention` |
+| `search` | `scan-search` | round node, `neutral-500` outline; matches as outlined mono chips `#id · 0.99`, ≥ 0.91 with `border-strong` + `text` |
+| `hypothesis` | `git-branch` | round node, `text` outline |
+| `discard` | `circle-x` | round node, `neutral-300` outline; text `text-muted` (honesty, not error) |
+| `confirm` | `circle-check` | **square** node filled `accent`; kicker in `accent`; text weight 500 |
+| `report` | `file-text` | square node filled `text` |
+| `escalate` | `bell-ring` | square node filled `status-attention` |
 
-Markers sit on a 1px `border` rail. No left-border cards.
+24px nodes on a 1px `border` rail: round while reasoning, square at a conclusion. No left-border cards, no panels: the three regions are separated by hairlines.
 
 ### Voice
 
