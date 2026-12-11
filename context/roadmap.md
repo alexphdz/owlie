@@ -12,7 +12,7 @@ Last updated: 2026-12-10
 
 | Phase | Scope | Spec | Status |
 |---|---|---|---|
-| 0 | Environment and tooling | — | Blocked |
+| 0 | Environment and tooling | `specs/00-environment.md` | In progress (blocked on CLI reinstall) |
 | 1 | Database: schema, `match_incidents`, RLS, seed, retrieval eval | `specs/01-database.md` (pending) | Not started |
 | 2 | Edge Function `investigate`: loop, tools, validation | `specs/02-agent.md` (pending) | Not started |
 | 3 | Screen with Realtime (functional, no visual polish) | `specs/03-screen.md` (pending) | Not started |
@@ -35,6 +35,7 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
 - [x] 2026-12-10 — `overview.md` rewritten in English with validation layers, RAG placement and eval design.
 - [x] 2026-12-10 — `context/roadmap.md` created.
+- [x] 2026-12-10 — `specs/00-environment.md` written; `.env.example` added; Docker daemon confirmed running (29.5.2).
 
 ---
 
@@ -42,8 +43,8 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
 ### Phase 0 — Environment and tooling
 
-- [ ] Reinstall Supabase CLI (`brew reinstall supabase`; installed 2.107.0 is killed on launch, stable is 3.4.0).
-- [ ] Decide: local stack with Docker vs existing cloud project.
+- [ ] Reinstall Supabase CLI (`brew reinstall supabase`; installed 2.107.0 is killed on launch, stable is 3.4.0). Must be run by the user: the agent's permission mode blocks both `brew` and `npx supabase`.
+- [x] Decide: local stack with Docker (see spec 00). Cloud optional in Phase 5.
 - [ ] `ANTHROPIC_API_KEY` available for the function secret.
 - [ ] `supabase init` and, if local, `supabase start`.
 
@@ -96,8 +97,7 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
 | Blocker | Needed from | Since |
 |---|---|---|
-| Supabase CLI binary killed on launch (exit 137) | User permission to run `brew reinstall supabase` | 2026-12-10 |
-| Local vs cloud Supabase project | User decision | 2026-12-10 |
+| Supabase CLI binary killed on launch (exit 137) | User runs `brew reinstall supabase` (agent cannot: `brew` and `npx supabase` denied by permission mode) | 2026-12-10 |
 | `ANTHROPIC_API_KEY` | User | 2026-12-10 |
 
 ---
@@ -114,6 +114,7 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 | 2026-12-10 | Pre-search before the first model call | Model always starts with precedents; tool stays for refined queries. |
 | 2026-12-10 | Similarity threshold 0.75 surfaces "no clear precedents" | Explicit signal for honest escalation. |
 | 2026-12-10 | Retrieval eval runs before any agent code | Cheapest way to settle the embedding risk early. |
+| 2026-12-10 | Local Supabase stack with Docker; evals run on Node 25; embeddings only inside Edge Functions | Zero accounts to set up, clean DB per eval run, no Deno install. |
 | 2026-12-10 | Visual design deferred | Priority is a working, testable loop. |
 
 ---
