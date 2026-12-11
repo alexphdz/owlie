@@ -15,9 +15,9 @@ Last updated: 2026-12-10
 | 0 | Environment and tooling | `specs/00-environment.md` | In progress (blocked on CLI reinstall) |
 | 1 | Database: schema, `match_incidents`, RLS, seed, retrieval eval | `specs/01-database.md` | In progress (code written, not yet run) |
 | 2 | Edge Function `investigate`: loop, tools, validation | `specs/02-agent.md` | In progress (code written, type-checked, not yet run) |
-| 3 | Screen with Realtime (functional, no visual polish) | `specs/03-screen.md` (pending) | Not started |
+| 3 | Screen with Realtime (functional, no visual polish) | `specs/03-screen.md` | In progress (written, untested) |
 | 4 | Edge Function `close` and precedent feedback loop | covered by `specs/02-agent.md` | In progress (code written, not yet run) |
-| 5 | Agent eval end to end, demo rehearsal | `specs/05-evals.md` (pending) | Not started |
+| 5 | Agent eval end to end, demo rehearsal | `specs/05-evals.md` | In progress (runner + 15 cases written, not run) |
 
 Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
@@ -25,9 +25,9 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
 ## Next up
 
-1. User reinstalls the Supabase CLI and fills `supabase/functions/.env` (Phase 0).
-2. Run Phase 1 (`db reset`, backfill, retrieval eval) then the Phase 2 smoke test; record results.
-3. Write `index.html` (Phase 3) and `evals/agent.ts` (Phase 5) while blocked.
+1. User reinstalls the Supabase CLI and fills `supabase/functions/.env` (Phase 0). Everything else is written.
+2. Run Phase 1 (`db reset`, backfill, retrieval eval) then the Phase 2 smoke test; fix whatever breaks at first execution.
+3. Run `evals/agent.ts`, record the baseline, rehearse the demo script.
 
 ---
 
@@ -38,6 +38,7 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 - [x] 2026-12-10 — `specs/00-environment.md` written; `.env.example` added; Docker daemon confirmed running (29.5.2).
 - [x] 2026-12-10 — Remote `origin` set to github.com/alexphdz/owlie and pushed.
 - [x] 2026-12-10 — Migration + seed validated against a throwaway pgvector Postgres container (10 resolved rows, match_incidents works, anon insert denied).
+- [x] 2026-12-10 — Phases 3 and 5 code written: `index.html`, `specs/03-screen.md`, `specs/05-evals.md`, `evals/cases.jsonl` (15), `evals/agent.ts`. Not run.
 - [x] 2026-12-10 — Phase 2 code written and type-checked with tsc against SDK 1.20.0 / Zod 4.6.7: `specs/02-agent.md`, `_shared/tools.ts`, `investigate/` (loop, invariants, hard stops), `close/`. Strict schemas verified free of unsupported keywords.
 - [x] 2026-12-10 — Phase 1 code written: `specs/01-database.md`, migration, seed (10 incidents), `_shared/embed.ts`, `_shared/db.ts`, `embed` function, `evals/retrieval.ts` + cases. Not executed yet (CLI blocked).
 
@@ -78,11 +79,12 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
 ### Phase 3 — Screen
 
-- [ ] `index.html` with three functional zones; no styling work beyond readability.
-- [ ] Invoke `investigate` with `{alert}` (function inserts the incident and returns its id), subscribe to `steps` and `incidents` via Realtime.
-- [ ] Render the report or escalation when the incident status changes.
-- [ ] Close form (real cause, fix) calling `close`.
-- [ ] Recent incidents list.
+- [x] `index.html` with three functional zones; no styling work beyond readability.
+- [x] Invoke `investigate` with `{alert}`, subscribe to `steps` and `incidents` via Realtime.
+- [x] Render the report or escalation when the incident status changes.
+- [x] Close form (real cause, fix) calling `close`.
+- [x] Recent incidents list.
+- [ ] Manual run of the demo script in `specs/03-screen.md`.
 
 ### Phase 4 — Close
 
@@ -91,8 +93,8 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
 ### Phase 5 — Evals and demo
 
-- [ ] `evals/cases.jsonl`: 12 to 15 labeled cases, at least 4 negative (must escalate).
-- [ ] `evals/agent.ts`: runs cases against the test database, grades decision, false-report rate, precedent hit, severity, final state, steps, tokens, latency, cost.
+- [x] `evals/cases.jsonl`: 15 labeled cases, 10 positive + 5 negative.
+- [x] `evals/agent.ts`: grades decision, false-report rate, precedent hit, severity, cause keywords, final state, steps, tokens, latency, cost; saves JSON results.
 - [ ] Baseline numbers recorded here.
 - [ ] Demo script rehearsed; full run recorded as fallback.
 
