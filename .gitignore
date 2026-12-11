@@ -1,0 +1,32 @@
+# Secrets and local config
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/functions/.env
+supabase/.temp/
+supabase/.branches/
+
+# Dependencies and caches
+node_modules/
+.deno/
+deno.lock
+*.tsbuildinfo
+
+# Eval outputs (results are recorded in context/roadmap.md)
+evals/results/
+evals/traces/
+*.jsonl.out
+
+# Recordings and large demo assets
+*.mov
+*.mp4
+*.gif
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.log
