@@ -31,6 +31,10 @@ Keys come from `supabase projects api-keys --project-ref <ref>`.
 - `node --env-file=.env.cloud evals/agent.ts --only pos-01` → report with precedent 1.
 - Open `https://alexphdz.github.io/owlie/` → recent incidents listed, live investigation works.
 
+## Outcome 2026-12-11
+
+Done. Migration applied by the Supabase GitHub integration; grants added in `20261211000000_grants.sql`; secret set and functions deployed with `--yes`; seed applied with `db query --remote --yes --file` (insert) plus a separate `setval`; backfill returned `{"embedded":10}`; retrieval eval 10/10; smoke test OK. Keys saved in `.env.cloud` (gitignored).
+
 ## Notes
 
 - The anon key is public by design; RLS allows select only. Service role and Anthropic keys never leave the function.

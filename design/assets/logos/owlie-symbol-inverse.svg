@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-labelledby="t">
+  <title id="t">Owlie symbol</title>
+  <rect id="ground" width="48" height="48" fill="#101828"></rect>
+  <g id="symbol"><path id="crown" fill="#8BA8FF" d="M4 5L24 14L44 5V19.5H4Z"></path><g id="lenses" fill="none" stroke="#FFFFFF" stroke-width="4"><circle cx="16" cy="30" r="10.5"></circle><circle cx="32" cy="30" r="10.5"></circle></g><path id="beak" fill="#8BA8FF" d="M24 23.199A10.5 10.5 0 0 1 24 36.801A10.5 10.5 0 0 1 24 23.199Z"></path></g>
+</svg>

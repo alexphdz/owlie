@@ -18,7 +18,7 @@ Last updated: 2026-12-10
 | 3 | Screen with Realtime (functional, no visual polish) | `specs/03-screen.md` | Done (verified in browser: live steps, outcome, no console errors) |
 | 4 | Edge Function `close` and precedent feedback loop | covered by `specs/02-agent.md` | Done (incident 14 closed and returned as precedent) |
 | 5 | Agent eval end to end, demo rehearsal | `specs/05-evals.md` | Eval done; demo rehearsal pending |
-| 6 | Deploy: Supabase cloud + GitHub Pages | `specs/06-deploy.md` | Blocked on user: login, project ref, DB password |
+| 6 | Deploy: Supabase cloud + GitHub Pages | `specs/06-deploy.md` | Supabase done (functions, secret, seed, embeddings, smoke test OK); GitHub Pages publishing |
 | 6 | Visual design (UI spec for the designer) | `specs/06-ui.md` | Spec written 2026-12-11; design pending |
 
 Status values: `Not started`, `In progress`, `Blocked`, `Done`.
@@ -40,6 +40,7 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 - [x] 2026-12-10 — `specs/00-environment.md` written; `.env.example` added; Docker daemon confirmed running (29.5.2).
 - [x] 2026-12-10 — Remote `origin` set to github.com/alexphdz/owlie and pushed.
 - [x] 2026-12-10 — Migration + seed validated against a throwaway pgvector Postgres container (10 resolved rows, match_incidents works, anon insert denied).
+- [x] 2026-12-11 — Deployed to Supabase project `pcpcggguxzrgzpursyxm` (us-east-1): migration via GitHub integration, grants migration, secret, 3 functions, seed + backfill, retrieval eval 10/10 on cloud, smoke test on cloud (report 88% precedent 1 in 8.7 s; escalation in 7.3 s). `config.js` points at the cloud; GitHub Pages enabled at https://alexphdz.github.io/owlie/.
 - [x] 2026-12-11 — Everything executed: stack up, retrieval eval 10/10, smoke test OK, agent eval 15/15 with 0 false reports. README with demo steps. Known issue: a functions-server restart mid-run leaves incidents stuck in `investigating` (ids 12, 13).
 - [x] 2026-12-10 — Phases 3 and 5 code written: `index.html`, `specs/03-screen.md`, `specs/05-evals.md`, `evals/cases.jsonl` (15), `evals/agent.ts`. Not run.
 - [x] 2026-12-10 — Phase 2 code written and type-checked with tsc against SDK 1.20.0 / Zod 4.6.7: `specs/02-agent.md`, `_shared/tools.ts`, `investigate/` (loop, invariants, hard stops), `close/`. Strict schemas verified free of unsupported keywords.
@@ -108,7 +109,6 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 
 | Blocker | Needed from | Since |
 |---|---|---|
-| Deploy | User: `supabase login`, Supabase project ref + DB password, GitHub Pages enabled | 2026-12-11 |
 
 ---
 
@@ -129,6 +129,8 @@ Status values: `Not started`, `In progress`, `Blocked`, `Done`.
 | 2026-12-10 | Manual loop on `messages.create`, not the beta tool runner | Needs to stop right after a terminal tool, insert step rows and enforce invariants per call. |
 | 2026-12-10 | `effort: "medium"`, adaptive thinking, `max_tokens` 4096 | Recommended Sonnet 5.5 start for multistep tool use; tool inputs are small. Tune with the agent eval. |
 | 2026-12-10 | No refusal fallback model | A refusal is escalated by code, which is already the right product outcome. |
+| 2026-12-11 | Hosted DB gets an explicit grants migration | GitHub-integration migrations did not apply default privileges; anon had no SELECT. |
+| 2026-12-11 | Cloud DB operations via `supabase db query --remote` (one statement per call) | No DB password needed; multi-statement files are rejected. |
 | 2026-12-10 | Visual design deferred | Priority is a working, testable loop. |
 
 ---

@@ -4,89 +4,140 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Owlie</title>
-<style>
-  /* Functional layout only. Visual design is a later phase. */
-  body { font: 14px/1.4 system-ui, sans-serif; margin: 0; background: #fafafa; color: #111; }
-  header { padding: 10px 16px; border-bottom: 1px solid #ddd; background: #fff; display: flex; gap: 12px; align-items: center; }
-  header h1 { font-size: 16px; margin: 0; }
-  main { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 12px; padding: 12px 16px; }
-  section { background: #fff; border: 1px solid #ddd; border-radius: 6px; padding: 12px; min-height: 70vh; }
-  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: #555; margin: 0 0 8px; }
-  textarea { width: 100%; box-sizing: border-box; font: 12px/1.4 ui-monospace, monospace; min-height: 140px; }
-  button { font: inherit; padding: 6px 12px; cursor: pointer; }
-  ul { list-style: none; padding: 0; margin: 0; }
-  #recent li { padding: 6px 8px; border-bottom: 1px solid #eee; cursor: pointer; }
-  #recent li.active { background: #eef; }
-  .status { font-size: 11px; padding: 1px 6px; border-radius: 10px; background: #eee; margin-left: 6px; }
-  .status.reported { background: #d9f2d9; } .status.escalated { background: #ffe0cc; }
-  .status.resolved { background: #dde8ff; } .status.investigating { background: #fff3c4; }
-  #timeline li { padding: 6px 8px; border-left: 3px solid #ccc; margin-bottom: 6px; background: #fcfcfc; }
-  #timeline li.search { border-color: #6c8ebf; } #timeline li.hypothesis { border-color: #d6b656; }
-  #timeline li.discard { border-color: #b85450; } #timeline li.confirm { border-color: #82b366; }
-  #timeline li.report { border-color: #2e7d32; } #timeline li.escalate { border-color: #e65100; }
-  #timeline .kind { font-size: 11px; text-transform: uppercase; color: #666; margin-right: 6px; }
-  pre { white-space: pre-wrap; word-break: break-word; font: 12px/1.4 ui-monospace, monospace; background: #f4f4f4; padding: 8px; border-radius: 4px; }
-  dl { display: grid; grid-template-columns: 120px 1fr; gap: 4px 8px; margin: 0 0 10px; }
-  dt { color: #555; } dd { margin: 0; }
-  form label { display: block; margin: 8px 0 4px; }
-  .muted { color: #777; }
-  .error { color: #b00020; }
-</style>
+<link rel="icon" type="image/svg+xml" href="design/assets/logos/owlie-favicon.svg">
+<link rel="stylesheet" href="design/tokens.css">
+<link rel="stylesheet" href="design/owlie.css">
 </head>
 <body>
-<header>
-  <h1>Owlie</h1>
-  <span class="muted">on-call diagnosis agent · first diagnosis in under a minute, escalates honestly</span>
-  <span style="flex:1"></span>
-  <span id="conn" class="muted"></span>
+<!-- Lucide icons (lucide-static 1.89.0, ISC). Referenced with <use href="#i-…">. -->
+<svg hidden xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-loader-circle" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+  <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></symbol>
+  <symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+  <symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-scan-search" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/><path d="m16 16-1.9-1.9"/></symbol>
+  <symbol id="i-git-branch" viewBox="0 0 24 24"><line x1="6" x2="6" y1="3" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-bell-ring" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M22 8c0-2.3-.8-4.3-2-6"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/></symbol>
+  <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742"/><path d="m2 2 20 20"/><path d="M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+</svg>
+
+<header class="o-header">
+  <img src="design/assets/logos/owlie-lockup.svg" alt="Owlie">
+  <span class="o-muted body-s">On-call diagnosis agent</span>
+  <span class="o-spacer"></span>
+  <form id="cfg" class="o-config" hidden>
+    <input id="cfg-url" class="o-input o-input--sm" placeholder="Supabase URL" aria-label="Supabase URL">
+    <input id="cfg-key" class="o-input o-input--sm" placeholder="anon key" type="password" aria-label="anon key">
+    <button id="cfg-save" class="o-btn o-btn--sm" type="submit">Connect</button>
+  </form>
+  <button id="cfg-toggle" class="o-btn o-btn--sm" type="button">Connection</button>
 </header>
 
-<main>
-  <section>
-    <h2>1. Alert</h2>
-    <textarea id="alert" placeholder="Paste the alert or a log fragment"></textarea>
-    <p><button id="investigate">Investigate</button> <span id="alert-msg" class="muted"></span></p>
-    <h2>Recent incidents</h2>
-    <ul id="recent"></ul>
+<main class="o-main">
+  <section class="o-region o-region--alert">
+    <div class="o-kicker">Alert</div>
+    <div class="o-stack">
+      <textarea id="alert" class="o-textarea" placeholder="Paste the alert or a log fragment" aria-label="Alert"></textarea>
+      <div style="display:flex;align-items:center;gap:var(--space-3)">
+        <button id="investigate" class="o-btn o-btn--primary" disabled>Investigate <svg class="o-ic"><use href="#i-arrow-right"/></svg></button>
+        <span id="alert-msg" class="o-msg"></span>
+      </div>
+    </div>
+    <div class="o-kicker" style="margin-top:var(--space-6)"><svg class="o-ic o-ic--14"><use href="#i-history"/></svg> Recent incidents</div>
+    <ul id="recent" class="o-list"><li class="o-empty">Loading…</li></ul>
   </section>
 
-  <section>
-    <h2>2. Investigation <span id="incident-label" class="muted"></span></h2>
-    <ul id="timeline"><li class="muted">Select or start an incident.</li></ul>
+  <section class="o-region o-region--investigation">
+    <div class="o-kicker">Investigation <span id="incident-label" class="o-mono"></span> <span id="incident-status"></span></div>
+    <ul id="timeline" class="o-timeline"><li class="o-empty">Select or start an incident.</li></ul>
   </section>
 
-  <section>
-    <h2>3. Outcome</h2>
-    <div id="report"><p class="muted">No outcome yet.</p></div>
-    <form id="close-form" hidden>
-      <h2>Close incident</h2>
-      <label>Real cause <textarea name="real_cause" required minlength="10" style="min-height:70px"></textarea></label>
-      <label>Fix <textarea name="fix" required minlength="10" style="min-height:70px"></textarea></label>
-      <button type="submit">Close and save as precedent</button> <span id="close-msg" class="muted"></span>
+  <section class="o-region o-region--verdict">
+    <div class="o-kicker">Verdict</div>
+    <div id="report" class="o-verdict"><p class="o-empty">No outcome yet.</p></div>
+    <form id="close-form" class="o-closeform" hidden>
+      <h3 class="product-h3">Close incident</h3>
+      <p class="o-note" style="margin:var(--space-1) 0 var(--space-3)">What actually happened. Owlie will use this the next time it sees something similar.</p>
+      <label class="o-field"><span>Real cause</span><textarea name="real_cause" class="o-textarea" required minlength="10" maxlength="2000"></textarea></label>
+      <label class="o-field"><span>Fix</span><textarea name="fix" class="o-textarea" required minlength="10" maxlength="2000"></textarea></label>
+      <div style="display:flex;align-items:center;gap:var(--space-3);margin-top:var(--space-3)">
+        <button type="submit" class="o-btn o-btn--primary">Close and save as precedent</button>
+        <span id="close-msg" class="o-msg"></span>
+      </div>
     </form>
   </section>
 </main>
 
-<script src="config.js"></script>
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
 
-// ---------- config (config.js sets window.OWLIE_CONFIG = { url, anonKey }) ----------
-const cfg = window.OWLIE_CONFIG || {};
 const $ = (id) => document.getElementById(id);
-if (!cfg.url || !cfg.anonKey) { $("alert-msg").textContent = "config.js is missing url or anonKey."; $("alert-msg").className = "error"; }
-$("conn").textContent = cfg.url ? new URL(cfg.url).host : "";
-const sb = cfg.anonKey ? createClient(cfg.url, cfg.anonKey) : null;
-let current = null;         // selected incident id
-let channel = null;         // realtime channel for the selected incident
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const icon = (name, cls = "") => `<svg class="o-ic ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+
+// ---------- design-system mappings (see design/README.md) ----------
+const STATUS = {
+  investigating: { state: "investigating", icon: "loader-circle", label: "Investigating", spin: true },
+  reported:      { state: "healthy",       icon: "circle-check",  label: "Reported" },
+  escalated:     { state: "attention",     icon: "triangle-alert", label: "Escalated" },
+  resolved:      { state: "unknown",       icon: "shield-check",  label: "Resolved" },
+};
+const SEVERITY = { low: "unknown", medium: "attention", high: "critical", critical: "critical" };
+const STEP_ICON = { search: "scan-search", hypothesis: "git-branch", discard: "circle-x", confirm: "circle-check", report: "file-text", escalate: "bell-ring" };
+const STRONG_MATCH = 0.91;
+
+const badge = (status) => {
+  const s = STATUS[status] ?? { state: "unknown", icon: "circle-help", label: status };
+  return `<span class="o-badge o-badge--${s.state}">${icon(s.icon, "o-ic--14" + (s.spin ? " o-ic--spin" : ""))}<span>${esc(s.label)}</span></span>`;
+};
+const severityBadge = (sev) => `<span class="o-badge o-badge--${SEVERITY[sev] ?? "unknown"}">${icon(SEVERITY[sev] === "critical" ? "circle-x" : SEVERITY[sev] === "attention" ? "triangle-alert" : "circle-help", "o-ic--14")}<span>${esc(sev)} severity</span></span>`;
+const relTime = (iso) => {
+  const d = (Date.now() - new Date(iso).getTime()) / 1000;
+  if (d < 60) return "just now"; if (d < 3600) return `${Math.floor(d / 60)} min ago`;
+  if (d < 86400) return `${Math.floor(d / 3600)} h ago`; return `${Math.floor(d / 86400)} days ago`;
+};
+
+// ---------- config ----------
+const cfg = { url: "", key: "" };
+try { Object.assign(cfg, JSON.parse(localStorage.getItem("owlie.cfg") || "{}")); } catch {}
+$("cfg-url").value = cfg.url || "http://127.0.0.1:54321";
+$("cfg-key").value = cfg.key || "";
+$("cfg").hidden = Boolean(cfg.key);
+$("cfg-toggle").hidden = !cfg.key;
+$("cfg-toggle").onclick = () => { $("cfg").hidden = false; $("cfg-toggle").hidden = true; };
+$("cfg").onsubmit = (e) => {
+  e.preventDefault();
+  cfg.url = $("cfg-url").value.trim(); cfg.key = $("cfg-key").value.trim();
+  try { localStorage.setItem("owlie.cfg", JSON.stringify(cfg)); } catch {}
+  location.reload();
+};
+if (!cfg.key) $("alert-msg").textContent = "Enter the Supabase URL and anon key, then Connect.";
+
+const sb = cfg.key ? createClient(cfg.url, cfg.key) : null;
+let current = null;
+let channel = null;
+let lastStepAt = 0;
+let staleTimer = null;
+
+$("alert").oninput = () => { $("investigate").disabled = !sb || !$("alert").value.trim(); };
 
 // ---------- recent incidents ----------
 async function loadRecent() {
-  if (!sb) return;
+  if (!sb) { $("recent").innerHTML = `<li class="o-empty">Not connected.</li>`; return; }
   const { data, error } = await sb.from("incidents").select("id, status, alert, created_at").order("created_at", { ascending: false }).limit(20);
   if (error) return console.error(error);
+  if (!data.length) { $("recent").innerHTML = `<li class="o-empty">No incidents yet.</li>`; return; }
   $("recent").innerHTML = data.map((i) =>
-    `<li data-id="${i.id}" class="${i.id === current ? "active" : ""}">#${i.id} ${escapeHtml(i.alert.split("\n")[0].slice(0, 60))}<span class="status ${i.status}">${i.status}</span></li>`).join("");
+    `<li data-id="${i.id}" class="${i.id === current ? "is-active" : ""}" title="${esc(relTime(i.created_at))}">
+      <span class="o-id">#${i.id}</span>
+      <span class="o-title">${esc(i.alert.split("\n")[0].slice(0, 80))}</span>
+      ${badge(i.status)}
+    </li>`).join("");
 }
 $("recent").onclick = (e) => { const li = e.target.closest("li[data-id]"); if (li) select(Number(li.dataset.id)); };
 
@@ -95,82 +146,169 @@ $("investigate").onclick = async () => {
   if (!sb) return;
   const alert = $("alert").value.trim();
   if (!alert) return;
-  $("alert-msg").textContent = "Starting…";
+  if (alert.length > 20000) { msg("alert-msg", "The alert is longer than 20,000 characters.", true); return; }
+  $("investigate").disabled = true;
+  msg("alert-msg", "Starting…");
   const { data, error } = await sb.functions.invoke("investigate", { body: { alert } });
-  if (error) { $("alert-msg").textContent = "Error: " + (error.message || error); $("alert-msg").className = "error"; return; }
-  $("alert-msg").textContent = `Incident #${data.incident_id} started.`; $("alert-msg").className = "muted";
+  if (error) { msg("alert-msg", "Could not start: " + (error.message || error), true); $("investigate").disabled = false; return; }
+  msg("alert-msg", `Incident #${data.incident_id} started.`);
   await select(data.incident_id);
   loadRecent();
 };
+function msg(id, text, isError = false) { const el = $(id); el.textContent = text; el.className = "o-msg" + (isError ? " o-msg--error" : ""); }
 
 // ---------- selection + realtime ----------
 async function select(id) {
   current = id;
   $("incident-label").textContent = `#${id}`;
   if (channel) { sb.removeChannel(channel); channel = null; }
+  clearTimeout(staleTimer);
 
-  const { data: steps } = await sb.from("steps").select("*").eq("incident_id", id).order("created_at");
+  const [{ data: steps }, { data: inc }] = await Promise.all([
+    sb.from("steps").select("*").eq("incident_id", id).order("created_at"),
+    sb.from("incidents").select("*").eq("id", id).single(),
+  ]);
+
+  $("alert").value = inc?.alert ?? "";
+  $("alert").readOnly = true;
+  $("investigate").disabled = true;
+  msg("alert-msg", "");
+
   $("timeline").innerHTML = "";
   (steps || []).forEach(renderStep);
-  if (!steps?.length) $("timeline").innerHTML = `<li class="muted">Waiting for the first step…</li>`;
-
-  const { data: inc } = await sb.from("incidents").select("*").eq("id", id).single();
+  if (!steps?.length) {
+    $("timeline").innerHTML = inc?.status === "resolved" && !inc.report
+      ? `<li class="o-empty">Resolved before Owlie existed. No investigation recorded.</li>`
+      : `<li class="o-empty">Waiting for the first step…</li>`;
+  }
   renderOutcome(inc);
 
   channel = sb.channel(`incident-${id}`)
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "steps", filter: `incident_id=eq.${id}` },
-        (p) => { if ($("timeline").querySelector(".muted")) $("timeline").innerHTML = ""; renderStep(p.new); })
+        (p) => { if ($("timeline").querySelector(".o-empty")) $("timeline").innerHTML = ""; renderStep(p.new); })
     .on("postgres_changes", { event: "UPDATE", schema: "public", table: "incidents", filter: `id=eq.${id}` },
-        (p) => { renderOutcome(p.new); loadRecent(); })
+        (p) => { renderOutcome({ ...inc, ...p.new }); loadRecent(); })
     .subscribe();
   loadRecent();
 }
 
+function newAlert() {
+  current = null;
+  if (channel) { sb.removeChannel(channel); channel = null; }
+  $("alert").value = ""; $("alert").readOnly = false; $("alert").focus();
+  $("incident-label").textContent = ""; $("incident-status").innerHTML = "";
+  $("timeline").innerHTML = `<li class="o-empty">Select or start an incident.</li>`;
+  $("report").innerHTML = `<p class="o-empty">No outcome yet.</p>`;
+  $("close-form").hidden = true;
+  loadRecent();
+}
+
 function renderStep(s) {
+  lastStepAt = Date.now();
   const li = document.createElement("li");
-  li.className = s.kind;
-  li.innerHTML = `<span class="kind">${s.kind}</span>${escapeHtml(s.content)}`;
+  li.className = `o-step o-step--${s.kind}`;
+  let extra = "";
+  if (s.kind === "search" && s.payload?.matches?.length) {
+    extra = `<span class="o-matches">${s.payload.matches.map((m) =>
+      `<span class="o-match ${m.similarity >= STRONG_MATCH ? "is-strong" : ""}" data-id="${m.id}">#${m.id} · ${m.similarity.toFixed(2)}</span>`).join("")}</span>`;
+  }
+  li.innerHTML = `<span class="o-marker">${icon(STEP_ICON[s.kind] ?? "circle-help")}</span>
+    <div><span class="o-kicker o-kind">${esc(s.kind)}</span><div class="o-body">${esc(s.content)}</div>${extra}</div>`;
   $("timeline").appendChild(li);
   li.scrollIntoView({ block: "nearest" });
 }
+$("timeline").onclick = (e) => { const m = e.target.closest(".o-match[data-id]"); if (m) select(Number(m.dataset.id)); };
 
-function renderOutcome(inc) {
+async function renderOutcome(inc) {
   if (!inc) return;
+  $("incident-status").innerHTML = badge(inc.status);
   const r = inc.report;
   const form = $("close-form");
   form.hidden = !(inc.status === "reported" || inc.status === "escalated");
-  if (inc.status === "investigating") { $("report").innerHTML = `<p class="muted">Investigating…</p>`; return; }
-  if (!r) { $("report").innerHTML = `<p class="muted">Status: ${inc.status}</p>`; return; }
-  const rows = r.decision === "report" ? [
-    ["Decision", "Report"], ["Severity", r.severity], ["Confidence", r.confidence + "%"],
-    ["Probable cause", r.probable_cause], ["Precedent", r.precedent_id ? `#${r.precedent_id}` : "none"],
-    ["Wake human", r.wake_human ? "yes" : "no"], ["Summary", r.summary],
-    ["Steps", `<ol>${(r.recommended_steps || []).map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ol>`],
-  ] : [
-    ["Decision", "Escalate to a human"], ["Severity", r.severity], ["Reason", r.reason],
-    ["Ruled out", r.ruled_out?.length ? `<ul>${r.ruled_out.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : "nothing yet"],
-    ["Source", r.source],
-  ];
-  const resolved = inc.status === "resolved" ? [["Real cause", inc.real_cause], ["Fix", inc.fix]] : [];
-  const usage = inc.usage ? `<p class="muted">${inc.usage.iterations} iterations · ${inc.usage.input_tokens}+${inc.usage.output_tokens} tokens · ${(inc.usage.duration_ms / 1000).toFixed(1)}s</p>` : "";
-  $("report").innerHTML = `<p>Status: <span class="status ${inc.status}">${inc.status}</span></p>
-    <dl>${[...rows, ...resolved].map(([k, v]) => `<dt>${k}</dt><dd>${/^<(ol|ul)/.test(v) ? v : escapeHtml(String(v ?? ""))}</dd>`).join("")}</dl>${usage}`;
+  clearTimeout(staleTimer);
+
+  if (inc.status === "investigating") {
+    $("report").innerHTML = `<p class="o-empty">Investigating…</p>`;
+    staleTimer = setTimeout(() => {
+      if (current === inc.id && Date.now() - lastStepAt > 90_000) {
+        $("report").innerHTML = `<p class="o-note">No activity for over a minute. The investigation may have been interrupted.</p>`;
+      }
+    }, 90_000);
+    return;
+  }
+  if (!r) {
+    // Seeded precedent: resolved without an investigation.
+    $("report").innerHTML = `<div class="o-decision">${badge(inc.status)}</div>${resolvedBlock(inc)}`;
+    return;
+  }
+
+  const usage = inc.usage ? `<p class="o-usage">${inc.usage.iterations} iterations · ${inc.usage.input_tokens.toLocaleString()} + ${inc.usage.output_tokens.toLocaleString()} tokens · ${(inc.usage.duration_ms / 1000).toFixed(1)} s</p>` : "";
+
+  if (r.decision === "report") {
+    const precedent = r.precedent_id ? await precedentCard(r.precedent_id, inc.id) : `<p class="o-note" style="margin-bottom:var(--space-4)">No precedent used.</p>`;
+    $("report").innerHTML = `
+      <div class="o-decision">
+        ${badge(inc.status)} ${severityBadge(r.severity)}
+        <span class="o-wake ${r.wake_human ? "o-wake--yes" : "o-wake--no"}">${icon(r.wake_human ? "bell-ring" : "bell-off", "o-ic--14")}Wake a human: ${r.wake_human ? "Yes" : "No"}</span>
+      </div>
+      <p class="o-cause">${esc(r.probable_cause)}</p>
+      <p class="o-confidence">Confidence <span class="o-mono">${r.confidence}%</span></p>
+      <p class="o-summary">${esc(r.summary)}</p>
+      <h3 class="caption o-muted">Recommended steps</h3>
+      <ol>${(r.recommended_steps || []).map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+      ${precedent}
+      ${inc.status === "resolved" ? resolvedBlock(inc) : ""}
+      ${usage}`;
+  } else {
+    $("report").innerHTML = `
+      <div class="o-decision">${badge(inc.status)} ${severityBadge(r.severity)}</div>
+      <p class="o-cause">${esc(r.reason)}</p>
+      <h3 class="caption o-muted">Already ruled out</h3>
+      ${r.ruled_out?.length ? `<ul>${r.ruled_out.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="o-note" style="margin-bottom:var(--space-4)">Nothing was ruled out yet.</p>`}
+      ${r.source === "code" ? `<p class="o-note" style="margin-bottom:var(--space-4)">Owlie stopped itself: ${esc(r.reason)}</p>` : ""}
+      ${inc.status === "resolved" ? resolvedBlock(inc) : ""}
+      ${usage}`;
+  }
 }
+
+function resolvedBlock(inc) {
+  return `<h3 class="caption o-muted">What actually happened</h3>
+    <dl class="o-precedent" style="cursor:default;display:grid"><dt>Real cause</dt><dd>${esc(inc.real_cause)}</dd><dt>Fix</dt><dd>${esc(inc.fix)}</dd></dl>
+    <p class="o-note" style="margin-bottom:var(--space-4)">This incident is now a precedent.</p>`;
+}
+
+async function precedentCard(id, forIncident) {
+  const { data: p } = await sb.from("incidents").select("id, alert, real_cause, fix, created_at").eq("id", id).maybeSingle();
+  if (!p) return "";
+  const { data: s } = await sb.from("steps").select("payload").eq("incident_id", forIncident).eq("kind", "search").limit(5);
+  let sim = null;
+  for (const row of s || []) for (const m of row.payload?.matches || []) if (m.id === id) sim = Math.max(sim ?? 0, m.similarity);
+  return `<div class="o-precedent" data-id="${p.id}" role="button" tabindex="0">
+    <div class="o-kicker">Precedent #${p.id}${sim != null ? ` · similarity ${sim.toFixed(2)}` : ""} · ${esc(relTime(p.created_at))}</div>
+    <div class="o-alert-line">${esc(p.alert.split("\n")[0])}</div>
+    <dl><dt>Real cause</dt><dd>${esc(p.real_cause)}</dd><dt>Fix</dt><dd>${esc(p.fix)}</dd></dl>
+  </div>`;
+}
+$("report").onclick = (e) => { const c = e.target.closest(".o-precedent[data-id]"); if (c) select(Number(c.dataset.id)); };
 
 // ---------- close ----------
 $("close-form").onsubmit = async (e) => {
   e.preventDefault();
   const f = new FormData(e.target);
-  $("close-msg").textContent = "Saving…";
+  msg("close-msg", "Saving…");
   const { data, error } = await sb.functions.invoke("close", {
     body: { incident_id: current, real_cause: f.get("real_cause"), fix: f.get("fix") },
   });
-  if (error) { $("close-msg").textContent = "Error: " + (error.message || error); $("close-msg").className = "error"; return; }
-  $("close-msg").textContent = `Saved. #${data.incident_id} is now a precedent.`; $("close-msg").className = "muted";
+  if (error) { msg("close-msg", "Error: " + (error.message || error), true); return; }
+  msg("close-msg", `Saved. #${data.incident_id} is now a precedent.`);
   e.target.reset();
 };
 
-function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+// New alert: click the Alert kicker or press Escape in the textarea.
+document.querySelector(".o-region--alert .o-kicker").style.cursor = "pointer";
+document.querySelector(".o-region--alert .o-kicker").title = "New alert";
+document.querySelector(".o-region--alert .o-kicker").onclick = newAlert;
+$("alert").addEventListener("keydown", (e) => { if (e.key === "Escape" && $("alert").readOnly) newAlert(); });
 
 loadRecent();
 </script>

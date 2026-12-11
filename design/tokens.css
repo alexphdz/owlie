@@ -1,0 +1,107 @@
+/* Owlie — generated from tokens.json (source: Claude Design system https://claude.ai/artifact/2uTZpNVccP54eDkJQoDMUb). Do not hand-edit values; change tokens.json and regenerate. */
+@font-face { font-family: "Space Grotesk"; src: url("./fonts/SpaceGrotesk-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("./fonts/SpaceGrotesk-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("./fonts/SpaceGrotesk-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("./fonts/SpaceGrotesk-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("./fonts/Geist-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("./fonts/Geist-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("./fonts/Geist-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist"; src: url("./fonts/Geist-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("./fonts/GeistMono-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("./fonts/GeistMono-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Geist Mono"; src: url("./fonts/GeistMono-SemiBold.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+:root, [data-theme="light"] {
+  --white: #ffffff;
+  --cloud: #f1f4ff;
+  --signal-blue: #8ba8ff;
+  --electric-blue: #1748ff;
+  --deep-ink: #101828;
+  --neutral-50: #f8fafc;
+  --neutral-100: #f1f5f9;
+  --neutral-200: #e2e8f0;
+  --neutral-300: #cbd5e1;
+  --neutral-400: #94a3b8;
+  --neutral-500: #64748b;
+  --neutral-600: #475569;
+  --neutral-700: #334155;
+  --neutral-800: #1e293b;
+  --surface: var(--white);
+  --surface-subtle: var(--cloud);
+  --text: var(--deep-ink);
+  --text-muted: var(--neutral-600);
+  --border: var(--neutral-200);
+  --border-strong: var(--neutral-500);
+  --accent: var(--electric-blue);
+  --on-accent: var(--white);
+  --accent-subtle: var(--cloud);
+  --focus-ring: var(--electric-blue);
+  --graphic-field: #c3cde0;
+  --status-investigating: var(--electric-blue);
+  --status-healthy: #15803d;
+  --status-attention: #b45309;
+  --status-critical: #b91c1c;
+  --status-unknown: var(--neutral-600);
+  --status-investigating-surface: var(--cloud);
+  --status-healthy-surface: #f0fdf4;
+  --status-attention-surface: #fffbeb;
+  --status-critical-surface: #fef2f2;
+  --status-unknown-surface: var(--neutral-100);
+}
+[data-theme="dark"] {
+  --surface: var(--deep-ink);
+  --surface-subtle: var(--neutral-800);
+  --text: var(--neutral-50);
+  --text-muted: var(--neutral-400);
+  --border: var(--neutral-700);
+  --border-strong: var(--neutral-500);
+  --accent: var(--signal-blue);
+  --on-accent: var(--deep-ink);
+  --accent-subtle: var(--neutral-800);
+  --focus-ring: var(--signal-blue);
+  --graphic-field: var(--neutral-700);
+  --status-investigating: var(--signal-blue);
+  --status-healthy: #4ade80;
+  --status-attention: #fbbf24;
+  --status-critical: #f87171;
+  --status-unknown: var(--neutral-400);
+  --status-investigating-surface: #8ba8ff1f;
+  --status-healthy-surface: #4ade801f;
+  --status-attention-surface: #fbbf241f;
+  --status-critical-surface: #f871711f;
+  --status-unknown-surface: #94a3b81f;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 36px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 96px;
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-full: 9999px;
+  --stroke-hairline: 1px;
+  --stroke-graphic: 1.5px;
+  --stroke-emphasis: 3px;
+  --stroke-icon: 2px;
+  --font-brand: "Space Grotesk", ui-sans-serif, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+.display-xl { font-family: var(--font-brand); font-size: 72px; line-height: 76px; font-weight: 600; letter-spacing: -0.025em; }
+.display-l { font-family: var(--font-brand); font-size: 56px; line-height: 62px; font-weight: 600; letter-spacing: -0.02em; }
+.display-m { font-family: var(--font-brand); font-size: 40px; line-height: 46px; font-weight: 600; letter-spacing: -0.015em; }
+.brand-heading { font-family: var(--font-brand); font-size: 32px; line-height: 40px; font-weight: 500; letter-spacing: -0.01em; }
+.product-h1 { font-family: var(--font-sans); font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -0.01em; }
+.product-h2 { font-family: var(--font-sans); font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.005em; }
+.product-h3 { font-family: var(--font-sans); font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: 0; }
+.body-l { font-family: var(--font-sans); font-size: 16px; line-height: 24px; font-weight: 400; letter-spacing: 0; }
+.body-m { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 400; letter-spacing: 0; }
+.body-s { font-family: var(--font-sans); font-size: 13px; line-height: 20px; font-weight: 400; letter-spacing: 0; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 18px; font-weight: 500; letter-spacing: 0; }
+.technical { font-family: var(--font-mono); font-size: 12px; line-height: 18px; font-weight: 400; letter-spacing: 0; }
+.technical-label { font-family: var(--font-mono); font-size: 11px; line-height: 16px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
